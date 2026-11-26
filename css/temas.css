@@ -1,0 +1,215 @@
+/* =====================================================================
+   TRIO BAGUNÇA — temas por página (carregado depois de festa.css).
+   O <body> recebe class="pg-<página>" e, nos serviços, também "serv".
+   Só paleta do site: azul, azul-claro, verde-limão e amarelo.
+   ===================================================================== */
+@keyframes brilho{to{background-position:-200% 0}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+@keyframes sobe{to{background-position:0 -400px,0 -520px,0 -460px}}
+@keyframes lampada{0%,100%{filter:brightness(1)}50%{filter:brightness(.55)}}
+@keyframes feixe{from{rotate:-5deg}to{rotate:5deg}}
+@keyframes neon{0%,100%{box-shadow:0 0 0 6px rgba(31,160,228,.25),0 0 30px rgba(31,160,228,.45),0 24px 60px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 6px rgba(31,160,228,.45),0 0 55px rgba(31,160,228,.8),0 24px 60px rgba(0,0,0,.4)}}
+@keyframes mancha{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.07) rotate(3deg)}}
+html body .texto{position:relative}
+
+/* ---------- Serviços: textos em "balões de fala" ---------- */
+html body.serv .texto>p{position:relative;background:#fff;border:2px solid #d8eef8;border-radius:26px;padding:16px 22px !important;margin:0 0 16px;box-shadow:0 6px 16px rgba(6,85,128,.08);max-width:92%}
+html body.serv .texto>p:nth-of-type(even){margin-left:auto;background:#eaf7fd}
+html body.serv .texto>p::after{content:"";position:absolute;bottom:-9px;left:36px;width:18px;height:18px;background:inherit;border-right:2px solid #d8eef8;border-bottom:2px solid #d8eef8;transform:rotate(45deg) skew(10deg,10deg)}
+html body.serv .texto>p:nth-of-type(even)::after{left:auto;right:36px}
+html body.serv .texto>p:first-of-type{font-size:1.12em;font-weight:700;border-color:#ffcc00;background:#fffbe6}
+html body.serv .texto>p:first-of-type::after{border-color:#ffcc00}
+
+/* ---------- Animação Infantil: festa colorida ---------- */
+html body.pg-animacao_infantil #corpo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(circle at 5% 30%,#ffcc00 0 7px,transparent 8px),radial-gradient(circle at 96% 22%,#99cc33 0 9px,transparent 10px),radial-gradient(circle at 93% 62%,#1fa0e4 0 6px,transparent 7px),radial-gradient(circle at 4% 70%,#99cc33 0 6px,transparent 7px);animation:twinkle 3s ease-in-out infinite}
+
+/* ---------- Personagens Vivos: holofote + letras-bolha ---------- */
+html body.pg-personagens_vivos .texto::before{content:"";position:absolute;top:-28px;left:50%;width:min(760px,100%);height:300px;margin-left:calc(min(760px,100%)/-2);transform-origin:50% 0;pointer-events:none;
+  background:conic-gradient(from 150deg at 50% 0,rgba(255,204,0,.38) 0 60deg,transparent 60deg 360deg);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);animation:feixe 5s ease-in-out infinite alternate}
+html body.pg-personagens_vivos .texto>*{position:relative}
+html body .alphabet{gap:10px}
+html body .alphabet a{width:auto;height:46px;min-width:46px;padding:0 16px;font-size:17px;border:0 !important;border-bottom:4px solid rgba(0,0,0,.18) !important;color:#fff !important;background:#1fa0e4 !important}
+html body .alphabet a:nth-child(4n+2){background:#99cc33 !important;color:#065580 !important}
+html body .alphabet a:nth-child(4n+3){background:#ffb700 !important;color:#0b2a40 !important}
+html body .alphabet a:nth-child(4n+4){background:#0a6aa3 !important}
+html body .alphabet a.on,html body .alphabet a:hover{transform:scale(1.18) rotate(-6deg);box-shadow:0 8px 16px rgba(0,0,0,.25)}
+html body.pg-personagens_vivos #corpo_fotos>a{position:relative}
+html body.pg-personagens_vivos #corpo_fotos>a::after{content:"★";position:absolute;top:-8px;right:-4px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#ffcc00;color:#065580;font-size:18px;box-shadow:0 3px 8px rgba(0,0,0,.25);transform:scale(0) rotate(-90deg);transition:transform .4s var(--mola);z-index:3}
+html body.pg-personagens_vivos #corpo_fotos>a:hover::after{transform:scale(1) rotate(0)}
+
+/* ---------- Camarim Fashion: glamour dourado ---------- */
+html body.pg-camarim_fashion #titulos{background:linear-gradient(110deg,#ffd633 30%,#fff7c2 46%,#ffd633 62%) 0 0/200% 100% !important;animation:brilho 3.2s linear infinite}
+html body.pg-camarim_fashion #corpo{border-color:#ffe27a}
+html body.pg-camarim_fashion #corpo::before,html body.pg-camarim_fashion #corpo::after{background:none;inset:auto;content:"✦";position:absolute;color:#ffcc00;font-size:38px;line-height:1;text-shadow:0 0 12px rgba(255,204,0,.8);animation:twinkle 2.4s ease-in-out infinite}
+html body.pg-camarim_fashion #corpo::before{top:18px;left:22px}
+html body.pg-camarim_fashion #corpo::after{content:"✧";bottom:22px;right:26px;font-size:46px;animation-delay:1.1s}
+html body.pg-camarim_fashion .texto>p:first-of-type{border-color:#ffcc00;box-shadow:0 0 0 4px rgba(255,204,0,.25)}
+
+/* ---------- Oficina de Slime: gosma verde escorrendo ---------- */
+html body.pg-oficina_de_slime #corpo{border-color:#c9e88a}
+html body.pg-oficina_de_slime #corpo::after{content:"";position:absolute;left:0;right:0;top:-5px;height:62px;border-radius:30px 30px 0 0;pointer-events:none;z-index:3;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='62'%3E%3Cg fill='%2399cc33'%3E%3Crect width='150' height='16'/%3E%3Crect x='14' width='16' height='44' rx='8'/%3E%3Crect x='58' width='13' height='30' rx='6.5'/%3E%3Crect x='96' width='18' height='58' rx='9'/%3E%3Crect x='128' width='12' height='26' rx='6'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.5'%3E%3Crect x='20' y='6' width='4' height='24' rx='2'/%3E%3Crect x='102' y='6' width='4' height='36' rx='2'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/150px 62px}
+html body.pg-oficina_de_slime #corpo::before{background:
+  radial-gradient(circle at 10% 100%,rgba(153,204,51,.45) 0 12px,transparent 13px) 0 0/180px 260px,
+  radial-gradient(circle at 60% 100%,rgba(153,204,51,.35) 0 8px,transparent 9px) 0 0/140px 220px,
+  radial-gradient(circle at 85% 100%,rgba(31,160,228,.3) 0 14px,transparent 15px) 0 0/220px 300px;animation:sobe 14s linear infinite;border-radius:inherit}
+html body.pg-oficina_de_slime #corpo{padding-top:58px !important}
+html body.pg-oficina_de_slime #titulos{background:linear-gradient(180deg,#b4e44a,#8dbd28) !important;border-bottom-color:#6f9a1b}
+html body.pg-oficina_de_slime #titulos::before,html body.pg-oficina_de_slime #titulos::after{content:"●";color:#fff;font-size:16px;animation:twinkle 2s ease-in-out infinite}
+
+/* ---------- Pintura de Corporal: respingos de tinta ---------- */
+html body.pg-pintura_de_corporal #corpo::before{background:
+  radial-gradient(ellipse 90px 70px at 3% 6%,rgba(255,204,0,.55) 0 60%,transparent 62%),
+  radial-gradient(ellipse 70px 90px at 97% 10%,rgba(31,160,228,.45) 0 60%,transparent 62%),
+  radial-gradient(ellipse 100px 70px at 96% 94%,rgba(153,204,51,.5) 0 60%,transparent 62%),
+  radial-gradient(ellipse 60px 80px at 3% 92%,rgba(6,85,128,.35) 0 60%,transparent 62%);animation:mancha 6s ease-in-out infinite;border-radius:inherit}
+html body.pg-pintura_de_corporal .texto>p{border-left:10px solid #ffcc00}
+html body.pg-pintura_de_corporal .texto>p:nth-of-type(4n+2){border-left-color:#1fa0e4}
+html body.pg-pintura_de_corporal .texto>p:nth-of-type(4n+3){border-left-color:#99cc33}
+html body.pg-pintura_de_corporal .texto>p:nth-of-type(4n+4){border-left-color:#065580}
+html body.pg-pintura_de_corporal #corpo_fotos a:nth-child(4n+1) .hoverzoom{border-color:#ffcc00 !important}
+html body.pg-pintura_de_corporal #corpo_fotos a:nth-child(4n+2) .hoverzoom{border-color:#1fa0e4 !important}
+html body.pg-pintura_de_corporal #corpo_fotos a:nth-child(4n+3) .hoverzoom{border-color:#99cc33 !important}
+html body.pg-pintura_de_corporal #corpo_fotos a:nth-child(4n+4) .hoverzoom{border-color:#065580 !important}
+
+/* ---------- Online / vídeo: "tela" com neon ---------- */
+html body.pg-animacao_oline #corpo,html body.pg-video_chamada_magica #corpo,html body.pg-video_personalizado_magico #corpo{padding-top:58px !important;animation:neon 3.5s ease-in-out infinite}
+html body.pg-animacao_oline #corpo::after,html body.pg-video_chamada_magica #corpo::after,html body.pg-video_personalizado_magico #corpo::after{content:"";position:absolute;left:0;right:0;top:0;height:36px;border-radius:28px 28px 0 0;pointer-events:none;
+  background:radial-gradient(circle at 24px 50%,#ffcc00 0 6px,transparent 7px),radial-gradient(circle at 46px 50%,#99cc33 0 6px,transparent 7px),radial-gradient(circle at 68px 50%,#1fa0e4 0 6px,transparent 7px),linear-gradient(#065580,#0a6aa3)}
+html body.pg-animacao_oline #titulos::before,html body.pg-video_chamada_magica #titulos::before,html body.pg-video_personalizado_magico #titulos::before{content:"▶";color:#065580;font-size:18px;animation:none}
+
+/* ---------- Palco: Eventos, Agenda, Espaço Bagunça ---------- */
+html body.pg-eventos #corpo::after,html body.pg-eventos_anteriores #corpo::after,html body.pg-agenda_espaco_bagunca #corpo::after,html body.pg-conheca_espaco_bagunca #corpo::after,html body.pg-evento_detalhe #corpo::after{content:"";position:absolute;left:24px;right:24px;top:-17px;height:22px;pointer-events:none;z-index:3;
+  background:radial-gradient(circle at 50% 50%,#ffcc00 0 7px,rgba(255,204,0,.35) 8px 12px,transparent 13px) 0 0/38px 22px repeat-x;animation:lampada 1.4s ease-in-out infinite}
+html body .capa_evento{position:relative}
+html body.pg-eventos .capa_evento,html body.pg-eventos_anteriores .capa_evento,html body.pg-agenda_espaco_bagunca .capa_evento{-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;border:0 !important;box-shadow:none !important;filter:drop-shadow(0 8px 10px rgba(6,85,128,.28))}
+html body.pg-conheca_espaco_bagunca .texto>p{background:#fff;border:2px dashed #99cc33;border-radius:22px;padding:14px 20px !important;margin:0 0 14px}
+html body.pg-conheca_espaco_bagunca .texto>p:first-of-type{border-color:#ffcc00;background:#fffbe6;font-weight:700}
+
+/* ---------- Contatos: envelope aéreo ---------- */
+html body .form-contato{position:relative !important;border:12px solid transparent;border-radius:30px;padding:26px 22px 20px;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(135deg,#1fa0e4 0 16px,#fff 16px 28px,#ffcc00 28px 44px,#fff 44px 56px) border-box;box-shadow:0 14px 34px rgba(6,85,128,.25)}
+html body .form-contato::before{content:"✉";position:absolute;top:-44px;right:18px;font-size:52px;color:#065580;animation:flutua 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+
+/* ---------- Quem Somos e Galeria: polaroids ---------- */
+html body.pg-quem_somos .qs-card{border-radius:10px !important;border:0 !important;padding:10px 10px 0;background:#fff}
+html body.pg-quem_somos .qs-card a{border-radius:6px}
+html body.pg-quem_somos .qs-card:nth-child(odd){rotate:-2.2deg}
+html body.pg-quem_somos .qs-card:nth-child(even){rotate:2deg}
+html body.pg-quem_somos .qs-card:hover{rotate:0deg}
+html body.pg-quem_somos .qs-texto p:first-child::first-letter{color:#ffb700;text-shadow:2px 2px 0 #065580}
+html body.pg-galeria #corpo_fotos a:nth-child(odd) .hoverzoom{rotate:-2deg}
+html body.pg-galeria #corpo_fotos a:nth-child(even) .hoverzoom{rotate:2deg}
+html body.pg-galeria #corpo_fotos .hoverzoom{border-width:8px !important;border-radius:10px !important}
+
+@media (max-width:700px){
+  html body.serv .texto>p{max-width:100%;padding:14px 16px !important}
+  html body .form-contato{border-width:8px;padding:22px 14px 16px}
+  html body .alphabet a{width:auto;height:40px;min-width:40px;padding:0 12px;font-size:15px}
+  html body.pg-camarim_fashion #corpo::before,html body.pg-camarim_fashion #corpo::after{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){html body #corpo{animation:none !important}}
+
+/* =====================================================================
+   RODADA 2 — páginas que faltavam + Área do Cliente ("clube VIP")
+   ===================================================================== */
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(153,204,51,.55)}50%{box-shadow:0 0 0 9px rgba(153,204,51,0)}}
+@keyframes sobedesce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes cortina{0%,100%{background-position:0 0}50%{background-position:14px 0}}
+@keyframes brilha-borda{to{filter:hue-rotate(35deg)}}
+
+/* ---------- Contação de Histórias / Teatro: cortina de palco ---------- */
+html body.pg-contacao_de_historias #corpo{padding-top:84px !important}
+html body.pg-contacao_de_historias #corpo::after{content:"";position:absolute;left:0;right:0;top:0;height:74px;border-radius:29px 29px 0 0;pointer-events:none;z-index:3;
+  background:radial-gradient(circle at 50% 100%,#065580 0 22px,transparent 23px) 0 100%/44px 24px repeat-x,repeating-linear-gradient(90deg,#065580 0 22px,#0a6aa3 22px 44px);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% 50px no-repeat,radial-gradient(circle at 50% 0,#000 0 22px,transparent 23px) 0 50px/44px 24px repeat-x;mask:linear-gradient(#000 0 0) top/100% 50px no-repeat,radial-gradient(circle at 50% 0,#000 0 22px,transparent 23px) 0 50px/44px 24px repeat-x;animation:cortina 5s ease-in-out infinite}
+html body.pg-contacao_de_historias #corpo::before{background:radial-gradient(circle at 4% 40%,rgba(255,204,0,.4) 0 12px,transparent 13px),radial-gradient(circle at 96% 55%,rgba(255,204,0,.4) 0 12px,transparent 13px),radial-gradient(circle at 8% 85%,rgba(31,160,228,.25) 0 10px,transparent 11px);animation:twinkle 3s ease-in-out infinite}
+html body.pg-contacao_de_historias #titulos{background:linear-gradient(180deg,#0a6aa3,#065580) !important;color:#ffd633 !important;border-bottom-color:#043d5f;letter-spacing:.5px}
+html body.pg-contacao_de_historias .texto>p:first-of-type::first-letter{font-size:2.3em;font-weight:900;color:#065580;float:left;line-height:.9;padding:2px 8px 0 0}
+
+/* ---------- Nossos Clientes / Parceiros: crachás ---------- */
+html body.pg-alguns_clientes #corpo_fotos .hoverzoom,html body.pg-indicacoes #corpo_fotos .hoverzoom{background:#fff;border:3px dashed #99cc33 !important;border-radius:26px !important;padding:10px;position:relative;overflow:visible !important;box-shadow:0 10px 22px rgba(6,85,128,.2) !important}
+html body.pg-alguns_clientes #corpo_fotos .hoverzoom>img,html body.pg-indicacoes #corpo_fotos .hoverzoom>img{object-fit:contain !important;border-radius:16px}
+html body.pg-alguns_clientes #corpo_fotos>a:nth-child(odd) .hoverzoom,html body.pg-indicacoes #corpo_fotos>a:nth-child(odd) .hoverzoom{rotate:-1.8deg}
+html body.pg-alguns_clientes #corpo_fotos>a:nth-child(even) .hoverzoom,html body.pg-indicacoes #corpo_fotos>a:nth-child(even) .hoverzoom{rotate:1.8deg;border-color:#ffcc00 !important}
+html body.pg-alguns_clientes #corpo_fotos .hoverzoom::after,html body.pg-indicacoes #corpo_fotos .hoverzoom::after{content:"★";position:absolute;top:-14px;left:50%;margin-left:-16px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#ffcc00;color:#065580;font-size:17px;box-shadow:0 3px 8px rgba(0,0,0,.25);animation:sobedesce 2.8s ease-in-out infinite;z-index:3}
+html body.pg-indicacoes #corpo_fotos .hoverzoom::after{content:"♥";background:#1fa0e4;color:#fff}
+
+/* ---------- Galeria: fita adesiva ---------- */
+html body.pg-galeria #corpo_fotos>a{position:relative}
+html body.pg-galeria #corpo_fotos>a::before{content:"";position:absolute;top:-8px;left:50%;width:64px;height:20px;margin-left:-32px;background:rgba(255,204,0,.75);box-shadow:0 1px 3px rgba(0,0,0,.2);rotate:-4deg;z-index:3;clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,100% 0,96% 50%,100% 100%,12% 100%,8% 88%,4% 100%,0 92%,3% 50%)}
+html body.pg-galeria #corpo_fotos>a:nth-child(even)::before{background:rgba(153,204,51,.8);rotate:5deg}
+
+/* ---------- Eventos anteriores: memórias ---------- */
+html body.pg-eventos_anteriores .capa_evento img{filter:saturate(.75) sepia(.12);transition:filter .3s}
+html body.pg-eventos_anteriores .capa_evento:hover img{filter:none}
+
+/* ---------- Login, cadastro e senha: convite com borda colorida ---------- */
+html body.pg-LoginCliente .form-cad,html body.pg-esqueci_minha_senha .form-cad,html body.pg-recuperar_senha .form-cad,html body.pg-criar_acesso .form-cad,html body.pg-esqueci_senha_colaborador .form-cad,html body.pg-recuperar_senha_colaborador .form-cad{position:relative !important;border:7px solid transparent;border-radius:32px;padding:26px 22px 20px;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from 20deg,#1fa0e4,#99cc33,#ffcc00,#1fa0e4) border-box;box-shadow:0 18px 40px rgba(6,85,128,.28)}
+html body.pg-LoginCliente .form-cad img{animation:flutua 4s ease-in-out infinite}
+html body.pg-LoginCliente .form-cad::before,html body.pg-criar_acesso .form-cad::before,html body.pg-esqueci_minha_senha .form-cad::before,html body.pg-recuperar_senha .form-cad::before{content:"\f084";font-family:FontAwesome;position:absolute;top:-30px;right:20px;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#ffcc00;color:#065580;font-size:26px;border-bottom:4px solid #b98a00;box-shadow:0 8px 16px rgba(0,0,0,.25);animation:sobedesce 3s ease-in-out infinite}
+html body.pg-LoginCliente #corpo,html body.pg-esqueci_minha_senha #corpo,html body.pg-recuperar_senha #corpo,html body.pg-criar_acesso #corpo{padding-top:42px !important}
+
+/* ---------- Carteirinha (Cadastre-se / Meus Dados) ---------- */
+html body .form-cad.form-largo{position:relative !important;background:#fff;border:3px solid #d8eef8;border-radius:30px;padding:70px 24px 22px;box-shadow:0 14px 34px rgba(6,85,128,.15);overflow:hidden}
+html body .form-largo::before{content:"";position:absolute;left:0;right:0;top:0;height:52px;background:repeating-linear-gradient(135deg,#065580 0 18px,#0a6aa3 18px 36px)}
+html body .form-largo::after{content:"\f2c3";font-family:FontAwesome;position:absolute;top:10px;left:50%;margin-left:-30px;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:#ffcc00;color:#065580;font-size:28px;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25);animation:sobedesce 3.4s ease-in-out infinite}
+
+/* ---------- ÁREA DO CLIENTE ---------- */
+html body.cli #corpo{border-color:#fff}
+html body.cli #corpo>.texto::before{content:"";display:block;height:10px;margin:-6px -6px 14px;border-radius:999px;background:linear-gradient(90deg,#1fa0e4,#99cc33,#ffcc00,#99cc33,#1fa0e4) 0 0/200% 100%;animation:brilho 6s linear infinite}
+html body.cli .intro-cli{display:block;width:fit-content;max-width:100%;margin:0 auto 18px;padding:10px 22px !important;border-radius:999px;background:#fffbe6;border:2px solid #ffcc00;color:#065580;font-weight:700;text-align:center}
+/* Minhas reservas: ingressos */
+html body.cli .reservas-sub{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:20px;color:#065580}
+html body.cli .reservas-sub::before{content:"★";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#99cc33;color:#fff;font-size:17px;animation:twinkle 3s ease-in-out infinite}
+html body.cli .reservas-sub::after{content:"";flex:1;height:0;border-top:3px dotted #9fc3d6}
+html body.cli .reserva{position:relative;border:0 !important;border-radius:22px;padding:18px 22px 18px 28px;margin-bottom:18px;background:#fff linear-gradient(#99cc33,#99cc33) left/9px 100% no-repeat;
+  -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+  filter:drop-shadow(0 8px 10px rgba(6,85,128,.22));transition:transform .3s var(--mola)}
+html body.cli .reserva:hover{transform:translateY(-4px) rotate(-.4deg)}
+html body.cli .reserva.passada{background:#fff linear-gradient(#9db4c3,#9db4c3) left/9px 100% no-repeat;opacity:.9}
+html body.cli .reserva-cri{margin-top:12px;padding-top:12px;border-top:3px dashed #cfe6f1}
+html body.cli .reserva-tag.ok{animation:pulso 2s ease-out infinite}
+html body.cli .chip-cri{display:inline-block;margin:3px 6px 3px 0;padding:5px 14px;border-radius:999px;background:#1fa0e4;color:#fff;font-weight:700}
+html body.cli .chip-cri:nth-of-type(3n+2){background:#99cc33;color:#065580}
+html body.cli .chip-cri:nth-of-type(3n+3){background:#ffb700;color:#0b2a40}
+html body.cli .chip-cri small{opacity:.9;font-weight:600}
+html body.cli .reservas-vazio i{animation:sobedesce 2.6s ease-in-out infinite;color:#1fa0e4}
+html body.cli .btn-mini,html body .btn-voltar{border-radius:999px !important;transition:transform .25s var(--mola)}
+html body.cli .btn-mini:hover,html body .btn-voltar:hover{transform:translateY(-2px) scale(1.05)}
+/* Agendas e reservar */
+html body.pg-cli-agendas .capa_evento{-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;border:0 !important;box-shadow:none !important;filter:drop-shadow(0 8px 10px rgba(6,85,128,.28))}
+html body.pg-cli-agendas #corpo::after,html body.pg-cli-reservar #corpo::after{content:"";position:absolute;left:24px;right:24px;top:-17px;height:22px;pointer-events:none;z-index:3;background:radial-gradient(circle at 50% 50%,#ffcc00 0 7px,rgba(255,204,0,.35) 8px 12px,transparent 13px) 0 0/38px 22px repeat-x;animation:lampada 1.4s ease-in-out infinite}
+html body.pg-cli-reservar .evento-det>p{background:#fff;border:2px dashed #b6d8ea;border-radius:18px;padding:10px 16px !important;margin:0 0 10px}
+html body.pg-cli-reservar .evento-det>p b{color:#065580}
+html body.pg-cli-reservar .crianca-bloco{position:relative;background:#fff;border:2px solid #d8eef8;border-left:10px solid #99cc33;border-radius:22px;padding:16px 18px;margin-bottom:14px;box-shadow:0 6px 16px rgba(6,85,128,.1)}
+html body.pg-cli-reservar .crianca-bloco:nth-child(3n+2){border-left-color:#1fa0e4}
+html body.pg-cli-reservar .crianca-bloco:nth-child(3n+3){border-left-color:#ffcc00}
+html body.pg-cli-reservar .aviso-ok{border-radius:18px}
+@media (max-width:700px){
+  html body .form-largo{padding:66px 14px 18px}
+  html body.pg-contacao_de_historias #corpo{padding-top:76px !important}
+  html body.cli .reserva{padding:16px 16px 16px 22px}
+  html body.pg-LoginCliente .form-cad{border-width:5px}
+}
+
+/* =====================================================================
+   RODADA 3 — Login do sistema ("sala de controle"): engrenagens girando,
+   fundo azul-noite com grade, cartão com cadeado. Vale para login,
+   esqueci e recuperar senha do colaborador.
+   ===================================================================== */
+@keyframes gira-lento{to{transform:rotate(360deg)}}
+@keyframes gira-volta{to{transform:rotate(-360deg)}}
+@keyframes cadeado{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}}
+@keyframes varre{0%{background-position:0 -120px}100%{background-position:0 420px}}
+html body.pg-login #corpo,html body.pg-esqueci_senha_colaborador #corpo,html body.pg-recuperar_senha_colaborador #corpo{overflow:hidden;min-height:480px;padding-top:56px !important;border-color:#ffcc00;
+  background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/34px 34px,radial-gradient(ellipse at 50% 0,#0f78b5,#065580 55%,#032e49) !important}
+html body.pg-login #corpo::before,html body.pg-esqueci_senha_colaborador #corpo::before,html body.pg-recuperar_senha_colaborador #corpo::before{content:"\f013";font-family:FontAwesome;position:absolute;inset:auto;left:-40px;top:-30px;width:auto;height:auto;font-size:220px;line-height:1;color:rgba(255,204,0,.22);background:none;border-radius:0;pointer-events:none;animation:gira-lento 40s linear infinite}
+html body.pg-login #corpo::after,html body.pg-esqueci_senha_colaborador #corpo::after,html body.pg-recuperar_senha_colaborador #corpo::after{content:"\f013";font-family:FontAwesome;position:absolute;right:-30px;bottom:-40px;font-size:260px;line-height:1;color:rgba(31,160,228,.28);pointer-events:none;animation:gira-volta 55s linear infinite}
+html body.pg-login .texto::before,html body.pg-esqueci_senha_colaborador .texto::before,html body.pg-recuperar_senha_colaborador .texto::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.07),transparent) 0 0/100% 120px no-repeat;animation:varre 5s linear infinite}
+html body.pg-login .form-cad,html body.pg-esqueci_senha_colaborador .form-cad,html body.pg-recuperar_senha_colaborador .form-cad{position:relative !important;z-index:2;border:7px solid transparent;border-radius:30px;padding:30px 24px 22px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ffcc00,#99cc33,#1fa0e4,#ffcc00) border-box;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 6px rgba(255,255,255,.08)}
+html body.pg-login .form-cad::before,html body.pg-esqueci_senha_colaborador .form-cad::before,html body.pg-recuperar_senha_colaborador .form-cad::before{content:"\f023";font-family:FontAwesome;position:absolute;top:-44px;left:50%;margin-left:-30px;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:#ffcc00;color:#065580;font-size:28px;border-bottom:4px solid #b98a00;box-shadow:0 8px 18px rgba(0,0,0,.4);animation:cadeado 4s ease-in-out infinite;right:auto}
+html body.pg-login .form-cad p b,html body.pg-esqueci_senha_colaborador .form-cad p b{letter-spacing:1.5px;color:#065580}
+html body.pg-login .voltar-pagina .btn-voltar,html body.pg-esqueci_senha_colaborador .voltar-pagina .btn-voltar,html body.pg-recuperar_senha_colaborador .voltar-pagina .btn-voltar{position:relative;z-index:3;background:#fff;color:#065580;border-color:#fff}
+html body.pg-login .voltar-pagina,html body.pg-esqueci_senha_colaborador .voltar-pagina,html body.pg-recuperar_senha_colaborador .voltar-pagina{position:relative;z-index:3}
+@media (max-width:700px){html body.pg-login #corpo,html body.pg-esqueci_senha_colaborador #corpo,html body.pg-recuperar_senha_colaborador #corpo{padding-top:52px !important}}

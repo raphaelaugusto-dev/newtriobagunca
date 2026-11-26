@@ -1,0 +1,80 @@
+/* =====================================================================
+   Trio Bagunça — camada responsiva (carregada por último).
+   Celular (≤ 700px) · tablet (≤ 1070px, menu hambúrguer) · notebook · TV.
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%}
+img,video,canvas,svg{max-width:100%}
+img{height:auto}
+iframe,embed,object{max-width:100%}
+.texto iframe,#corpo iframe[src*="youtube"],#corpo iframe[src*="vimeo"],#corpo iframe[src*="maps"]{width:100%;height:auto;aspect-ratio:16/9;border:0}
+#corpo table,.texto table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.texto,#corpo{overflow-wrap:break-word;word-wrap:break-word}
+/* telas muito grandes: o conteúdo continua centralizado */
+@media (min-width:1600px){#cabecalho,.menu{max-width:1240px}}
+
+/* ---------- tablet e celular: cabeçalho + menu hambúrguer ---------- */
+@media (max-width:1070px){
+  html body #topo{min-height:0 !important;height:auto !important}
+  html body #cabecalho{width:100% !important;max-width:none !important;height:auto !important;min-height:0 !important;margin:0 !important;padding:12px 4% !important;justify-content:center !important;box-sizing:border-box}
+  html body .logotrio{width:clamp(130px,40vw,210px) !important;height:auto !important;margin:0 !important}
+  html body ul.espaco_cliente{display:none !important}
+
+  html body #menu{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:48px !important;height:auto !important;padding:0 !important;margin:0 !important;overflow:visible}
+  html body #menu #bt_menu{display:none !important}
+  html body #menu label[for="bt_menu"]{display:flex !important;align-items:center;gap:10px;flex:1 1 auto;height:48px !important;margin:0 !important;padding:0 4% !important;background:none !important;color:#fff !important;font-size:26px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;order:1}
+  html body #menu .espaco_cliente_phone{display:block !important;position:static !important;float:none !important;width:auto !important;margin:0 4% 0 0 !important;padding:0 !important;order:2;flex:0 0 auto}
+  html body #menu .espaco_cliente_phone li{display:block !important;width:auto !important;float:none !important;margin:0 !important;padding:0 !important;background:none !important;border:0 !important;list-style:none}
+  html body #menu .espaco_cliente_phone a{display:inline-flex !important;align-items:center;gap:6px;width:auto !important;height:34px !important;padding:0 14px !important;margin:0 !important;border-radius:999px;border:1px solid rgba(255,255,255,.55) !important;background:rgba(255,255,255,.14) !important;color:#fff !important;font-size:13px !important;line-height:1 !important;white-space:nowrap;text-decoration:none}
+  html body #menu .espaco_cliente_phone b{font-weight:700}
+
+  /* o menu fechado NÃO ocupa espaço */
+  html body #menu nav.menu{order:3;flex:0 0 100%;display:none !important;width:100% !important;max-width:none !important;height:auto !important;margin:0 !important;padding:0 !important;background:#0d5f8d;box-sizing:border-box}
+  html body #menu #bt_menu:checked ~ nav.menu{display:block !important}
+  html body .menu>ul,html body .menu .ul_menu{display:block !important;width:100% !important;height:auto !important;margin:0 !important;padding:0 !important}
+  html body .menu>ul>li{display:block !important;float:none !important;width:100% !important;height:auto !important;margin:0 !important;padding:0 !important;background:transparent !important;border:0 !important;border-top:1px solid rgba(255,255,255,.16) !important;text-align:left}
+  html body .menu>ul>li>a{display:flex !important;align-items:center;justify-content:space-between;width:100% !important;height:auto !important;min-height:50px;padding:13px 4% !important;margin:0 !important;border-radius:0 !important;background:transparent !important;color:#fff !important;font-size:16px !important;font-weight:700;line-height:1.25 !important;text-align:left;box-sizing:border-box}
+  html body .menu>ul>li>a.ativo,html body .menu>ul>li.aberto>a{background:#99cc33 !important;color:#065580 !important}
+  html body .menu>ul>li.tem-sub>a::after{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 10px;transition:transform .25s;flex:0 0 auto}
+  html body .menu>ul>li.tem-sub.aberto>a::after{transform:rotate(-135deg);margin-top:4px}
+
+  /* submenu: sanfona (abre ao tocar; o :hover é ignorado no toque) */
+  html body .menu ul ul,html body .menu ul li:hover ul{position:static !important;display:none !important;visibility:visible !important;width:100% !important;min-width:0 !important;max-height:none !important;height:auto !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;background:rgba(0,0,0,.2) !important;opacity:1 !important}
+  html body .menu ul li.aberto>ul{display:block !important}
+  html body .menu ul ul li{display:block !important;width:100% !important;float:none !important;margin:0 !important;padding:0 !important;background:none !important;border:0 !important;border-top:1px solid rgba(255,255,255,.1) !important}
+  html body .menu ul ul li a{display:block !important;width:100% !important;min-width:0 !important;padding:12px 4% 12px calc(4% + 16px) !important;white-space:normal !important;font-size:15px !important;font-weight:600;line-height:1.3 !important;background:none !important;color:#fff !important;box-sizing:border-box}
+  html body .menu ul ul li a:hover,html body .menu ul ul li a:active{background:#99cc33 !important;color:#065580 !important;padding-left:calc(4% + 16px) !important}
+
+  /* menu do Espaço do Cliente */
+  html body .menu>ul>li.cli-user{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 4% !important}
+  html body .menu>ul>li.cli-user .cli-ola{white-space:normal;font-size:15px;line-height:1.3;flex:1 1 auto;min-width:0}
+  html body .menu>ul>li.cli-user>a.cli-sair{width:auto !important;min-height:0 !important;height:36px !important;padding:0 16px !important}
+}
+
+/* ---------- celular ---------- */
+@media (max-width:700px){
+  html body #corpo{width:auto !important;margin:0 3% !important;padding:12px !important;border-radius:14px !important;box-sizing:border-box}
+  html body #blocoDestaques{max-width:100% !important;width:100% !important}
+  html body .capa_evento{float:none !important;width:100% !important;max-width:100% !important;height:auto !important;margin:0 0 12px !important;box-sizing:border-box}
+  html body .foto_evento{float:none !important;width:100% !important;margin:0 0 14px !important}
+  html body .texto{padding:10px !important}
+  html body h1,html body h2{overflow-wrap:break-word}
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=submit]):not([type=button]),select,textarea{font-size:16px !important;max-width:100%;box-sizing:border-box}  /* evita o zoom automático do iPhone */
+  html body input[type=submit],html body button,html body .button_compra,html body .metadecontato{max-width:100%;box-sizing:border-box}
+  html body .metadecontato,html body .button_compra{width:100% !important}
+
+  /* rodapé */
+  html body #rodape2{display:grid !important;grid-template-columns:1fr !important;gap:18px !important;width:92% !important;max-width:none !important;padding:22px 0 !important;margin:0 auto !important;text-align:center;justify-items:center}
+  html body #rodape2 .fb-page,html body #rodape2 .fb-page>span,html body #rodape2 .fb-page iframe{max-width:100% !important}
+  html body #rodape2 .facebook{display:flex;justify-content:center;overflow:hidden}
+  html body #sociais{width:100% !important;text-align:center}
+  html body #sociais .redes{display:flex;justify-content:center;gap:14px}
+  html body #restrito{display:flex !important;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:14px 4% !important}
+  html body #restrito>*{width:auto !important;max-width:100%}
+}
+@media (max-width:360px){
+  html body #cabecalho{padding:8px 3% !important}
+  html body #menu .espaco_cliente_phone a{font-size:12px !important;padding:0 10px !important}
+  html body #menu label[for="bt_menu"]{font-size:23px}
+  html body #menu label[for="bt_menu"] span{font-size:17px !important}
+}

@@ -1,0 +1,2 @@
+<?php require_once __DIR__ . '/_imagens.php';
+img_form(array('tab' => 'banners', 'id' => 'id_banner', 'titulo' => 'titulo_banner', 'img' => 'img_banner', 'url' => 'url_banner', 'ordem' => 'ordem_banner', 'dir' => 'img/banners', 'um' => 'banner', 'icon' => 'fa-picture-o', 'lista' => 'banners.php', 'prefixo' => 'banner', 'rotulo_titulo' => 'Título', 'hint' => 'Tamanho recomendado: 851x315 px (a imagem é ajustada automaticamente à tela).'));

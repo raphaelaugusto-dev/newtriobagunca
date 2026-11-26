@@ -1,0 +1,2 @@
+<?php require_once __DIR__ . '/_imagens.php';
+img_form(array('tab' => 'clientes_vips', 'id' => 'id_cliente_vip', 'titulo' => 'titulo_cliente_vip', 'img' => 'img_cliente_vip', 'url' => 'url_cliente_vip', 'ordem' => null, 'dir' => 'img/clientes_vips', 'um' => 'logo', 'icon' => 'fa-handshake-o', 'lista' => 'logos.php', 'prefixo' => 'cliente', 'rotulo_titulo' => 'Nome do cliente', 'hint' => 'Imagem quadrada funciona melhor.'));

@@ -1,0 +1,245 @@
+/* =====================================================================
+   TRIO BAGUNÇA — visual "Festa" (site público + área do cliente)
+   Mesmas cores (azul, azul-claro, verde-limão, amarelo). Carregado por último.
+   Painel (/sistema) NÃO usa este arquivo.
+   ===================================================================== */
+:root{--azul:#065580;--azul2:#1fa0e4;--verde:#99cc33;--ouro:#ffcc00;--tinta:#0b2a40;--fundo:#043d5f;--papel:#f6fcff;
+  --mola:cubic-bezier(.34,1.56,.64,1);--bandeira:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22512%22 height=%2228%22 viewBox=%220 0 512 28%22%3E%3Cpath d=%22M0 1 H512%22 stroke=%22%23fff%22 stroke-opacity=%22.55%22 stroke-width=%222%22/%3E%3Cpath d=%22M4 0 L60 0 L32.0 26 Z%22 fill=%22%23ffcc00%22/%3E%3Cpath d=%22M68 0 L124 0 L96.0 26 Z%22 fill=%22%2399CC33%22/%3E%3Cpath d=%22M132 0 L188 0 L160.0 26 Z%22 fill=%22%231fa0e4%22/%3E%3Cpath d=%22M196 0 L252 0 L224.0 26 Z%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M260 0 L316 0 L288.0 26 Z%22 fill=%22%2399CC33%22/%3E%3Cpath d=%22M324 0 L380 0 L352.0 26 Z%22 fill=%22%23ffcc00%22/%3E%3Cpath d=%22M388 0 L444 0 L416.0 26 Z%22 fill=%22%2336aae7%22/%3E%3Cpath d=%22M452 0 L508 0 L480.0 26 Z%22 fill=%22%23ffffff%22/%3E%3C/svg%3E")}
+html body{background:
+  radial-gradient(circle at 12% 18%,rgba(255,204,0,.13) 0 7px,transparent 8px),
+  radial-gradient(circle at 86% 32%,rgba(153,204,51,.16) 0 9px,transparent 10px),
+  radial-gradient(circle at 70% 78%,rgba(31,160,228,.22) 0 12px,transparent 13px),
+  radial-gradient(circle at 25% 66%,rgba(255,255,255,.10) 0 5px,transparent 6px),
+  radial-gradient(ellipse at 50% 0%,#0a6aa3 0%,#05517c 45%,#043d5f 100%) !important;
+  background-attachment:fixed !important}
+
+/* ---------- Efeitos de fundo (balões e confetes, criados por js/festa.js) ---------- */
+#festa-fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#festa-fx .bal{position:absolute;bottom:-120px;width:var(--s,46px);height:calc(var(--s,46px)*1.22);border-radius:50% 50% 48% 48%/58% 58% 42% 42%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 9%,transparent 10%),var(--c,#ffcc00);opacity:.85;animation:balao var(--d,22s) linear var(--w,0s) infinite;will-change:transform}
+#festa-fx .bal::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:calc(var(--s,46px)*1.1);background:linear-gradient(rgba(255,255,255,.55),transparent);transform:translateX(-50%)}
+#festa-fx .bal::before{content:"";position:absolute;left:50%;top:97%;width:10px;height:8px;background:inherit;clip-path:polygon(50% 0,0 100%,100% 100%);transform:translateX(-50%)}
+@keyframes balao{0%{transform:translate3d(0,0,0) rotate(-5deg)}25%{transform:translate3d(24px,-28vh,0) rotate(5deg)}50%{transform:translate3d(-20px,-58vh,0) rotate(-4deg)}75%{transform:translate3d(26px,-88vh,0) rotate(5deg)}100%{transform:translate3d(0,-125vh,0) rotate(-5deg)}}
+.confete{position:fixed;z-index:99999;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:confete .9s ease-out forwards}
+@keyframes confete{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+#topo,#corpo,#rodape,#restrito{position:relative}
+#corpo{z-index:2}#rodape,#restrito{z-index:2}
+
+/* ---------- Cabeçalho com bandeirinhas ---------- */
+html body #topo{background:linear-gradient(180deg,#065681 0%,#0d77b0 100%) !important;border-bottom:0 !important;box-shadow:0 8px 24px rgba(0,0,0,.25) !important;z-index:1000}
+html body #topo::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:var(--bandeira) repeat-x 0 0/auto 28px;pointer-events:none;animation:vento 6s ease-in-out infinite alternate;z-index:999}
+@keyframes vento{from{background-position:0 0}to{background-position:26px 0}}
+html body #cabecalho{height:auto !important;min-height:0 !important;padding:14px 0 !important}
+html body .logotrio{width:clamp(130px,16vw,190px) !important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));animation:flutua 4.5s ease-in-out infinite;transition:transform .4s var(--mola)}
+html body .logotrio:hover{transform:rotate(-4deg) scale(1.08);animation-play-state:paused}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+html body ul.espaco_cliente a,html body #menu .espaco_cliente_phone a{background:linear-gradient(#ffd633,#f0b400) !important;color:#0b2a40 !important;border:0 !important;border-bottom:3px solid #b98a00 !important;border-radius:999px !important;font-weight:800;padding:11px 22px !important;box-shadow:0 6px 14px rgba(0,0,0,.25);transition:transform .25s var(--mola),filter .2s}
+html body ul.espaco_cliente a:hover{transform:translateY(-3px) rotate(-2deg) scale(1.05);filter:brightness(1.07);background:linear-gradient(#ffd633,#f0b400) !important;color:#0b2a40 !important}
+html body ul.espaco_cliente a .fa{animation:pisca 2.6s ease-in-out infinite}
+@keyframes pisca{0%,88%,100%{transform:scale(1)}92%{transform:scale(1.35) rotate(12deg)}96%{transform:scale(1)}}
+
+/* ---------- Menu em "pílulas" ---------- */
+html body #menu{background:rgba(3,40,66,.35) !important;box-shadow:none !important;backdrop-filter:blur(6px)}
+@media (min-width:1071px){
+  html body .menu>ul{gap:6px;align-items:center !important;height:56px !important}
+  html body .menu>ul>li>a{height:40px !important;padding:0 20px !important;border-radius:999px !important;font-size:15px;transition:transform .25s var(--mola),background .2s,color .2s !important}
+  html body .menu>ul>li:hover>a{transform:translateY(-2px) scale(1.05)}
+  html body .menu>ul>li>a.ativo{box-shadow:0 4px 0 #6f9a1b}
+  html body .menu ul ul{top:48px !important;border-radius:20px !important;padding:8px !important;background:#fff !important;box-shadow:0 18px 40px rgba(0,0,0,.35) !important;border:3px solid #99cc33 !important;transform-origin:top left;animation:abre .25s var(--mola)}
+  @keyframes abre{from{opacity:0;transform:scale(.9) translateY(-8px)}}
+  html body .menu ul ul li a{color:#065580 !important;border-radius:12px;font-weight:700;padding:11px 16px;transition:padding .2s,background .2s}
+  html body .menu ul ul li a:hover{background:#99cc33 !important;color:#065580 !important;padding-left:22px}
+  html body #menu{min-height:56px !important}
+  /* submenu estável: sem vão, com ponte invisível e atraso ao esconder */
+  html body .menu ul ul{top:42px !important;overflow:visible !important;padding-top:14px !important;transition:visibility 0s linear .45s !important}
+  html body .menu ul li:hover>ul,html body .menu ul li:focus-within>ul{visibility:visible !important;transition-delay:0s !important}
+  html body .menu ul ul::before{content:"";position:absolute;left:0;right:0;top:-18px;height:20px}
+  html body .menu ul ul li:first-child{margin-top:0}
+}
+@media (max-width:1070px){
+  html body #menu label[for="bt_menu"]{font-weight:800}
+  html body #menu nav.menu{background:#0a6aa3 !important;border-radius:0 0 22px 22px;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,.3)}
+  html body #topo::after{height:20px;background-size:auto 20px}
+}
+
+/* ---------- Corpo (papel claro, cantos bem redondos) ---------- */
+html body #corpo{margin-top:54px !important;border-radius:34px !important;padding:clamp(14px,2.5vw,30px) !important;background:var(--papel) !important;border:5px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.4) !important}
+html body #corpo::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(circle at 6% 4%,rgba(255,204,0,.28) 0 14px,transparent 15px),radial-gradient(circle at 95% 8%,rgba(153,204,51,.3) 0 10px,transparent 11px),radial-gradient(circle at 92% 96%,rgba(31,160,228,.25) 0 16px,transparent 17px),radial-gradient(circle at 4% 92%,rgba(153,204,51,.25) 0 9px,transparent 10px)}
+html body #corpo>*{position:relative}
+html body #corpo h1,html body #corpo h2,html body #corpo h3{color:#065580;letter-spacing:.2px}
+html body #corpo a:not(.button):not(.pg-b):not(.sv-card){color:#0a6aa3}
+html body #corpo a:not(.button):not(.pg-b):not(.sv-card):hover{color:#e07b00}
+
+html body #titulos{display:block;width:fit-content !important;max-width:100%;margin:6px auto 22px !important;padding:12px 28px !important;border-radius:999px !important;background:linear-gradient(180deg,#ffd633,#f0b400) !important;border-bottom:4px solid #b98a00;transform:rotate(-1.2deg);box-shadow:0 8px 18px rgba(0,0,0,.18) !important;position:relative}
+html body #titulos::before,html body #titulos::after{content:"★";position:absolute;top:50%;margin-top:-.6em;color:#99cc33;font-size:22px;animation:gira 5s linear infinite}
+html body #titulos::before{left:-14px}html body #titulos::after{right:-14px;animation-direction:reverse;color:#1fa0e4}
+@keyframes gira{to{transform:rotate(360deg)}}
+html body #titulos center{font-size:clamp(16px,2.3vw,21px)}
+
+html body #blocoDestaques{border-radius:28px !important;border:5px solid #fff;box-shadow:0 14px 34px rgba(6,85,128,.35) !important;transition:transform .4s var(--mola)}
+html body #blocoDestaques:hover{transform:scale(1.012) rotate(-.3deg)}
+
+/* ---------- Cartões de serviço (início) ---------- */
+.sv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 26px}
+html body #corpo a.sv-card{--c:#1fa0e4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:128px;padding:16px 10px;border-radius:26px;background:#fff;border:3px solid var(--c);border-bottom-width:7px;color:#065580 !important;font-weight:800;text-align:center;text-decoration:none;line-height:1.2;box-shadow:0 8px 18px rgba(6,85,128,.12);transition:transform .3s var(--mola),background .2s,color .2s}
+.sv-card i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--c);color:#fff;font-size:24px;transition:transform .4s var(--mola)}
+.sv-card:nth-child(4n+1){--c:#1fa0e4}.sv-card:nth-child(4n+2){--c:#99cc33}.sv-card:nth-child(4n+3){--c:#ffb700}.sv-card:nth-child(4n){--c:#0a6aa3}
+html body #corpo a.sv-card:hover{transform:translateY(-6px) rotate(-2deg);background:var(--c);color:#fff !important}
+.sv-card:nth-child(even):hover{transform:translateY(-6px) rotate(2deg) !important}
+html body #corpo a.sv-card:hover i{background:#fff;color:var(--c);transform:rotate(360deg) scale(1.1)}
+
+/* ---------- Botões ---------- */
+html body .button,html body input.button,html body button.button,html body .button_compra,html body .metadecontato.button{border-radius:999px !important;padding-left:26px;padding-right:26px;border-bottom:5px solid #6f9a1b !important;transition:transform .25s var(--mola),filter .2s !important}
+html body .button:hover,html body .button_compra:hover{transform:translateY(-3px) scale(1.03) !important}
+html body .button:active,html body .button_compra:active{transform:translateY(3px) !important;border-bottom-width:2px !important}
+html body .foto-rec .uploadBtn{border-radius:999px;background:linear-gradient(#1fa0e4,#0a6aa3);border-bottom:3px solid #064a70;transition:transform .25s var(--mola)}
+html body .foto-rec .uploadBtn:hover{transform:scale(1.05) rotate(-1deg)}
+html body .contato,html body .nomerecado,html body .msg,html body select.contato{border-radius:18px !important;border:2px solid #b6d8ea !important;background:#fff}
+html body .contato:focus,html body .msg:focus{border-color:#1fa0e4 !important;box-shadow:0 0 0 4px rgba(31,160,228,.25) !important}
+
+/* ---------- Cartões e fotos ---------- */
+html body .recado-card,html body #table_recados{border-radius:24px !important;background:#fff !important;border:2px solid #d8eef8;box-shadow:0 8px 20px rgba(6,85,128,.1) !important;transition:transform .3s var(--mola)}
+html body .recado-card:hover{transform:translateY(-3px) rotate(.4deg)}
+html body .foto_cliente{border:4px solid #99cc33 !important;border-radius:50%;object-fit:cover}
+html body .capa_evento,html body .qs-card{border-radius:26px !important;border:4px solid #fff;box-shadow:0 10px 24px rgba(6,85,128,.22) !important;transition:transform .35s var(--mola),box-shadow .3s !important}
+html body .capa_evento:hover,html body .qs-card:hover{transform:translateY(-8px) rotate(-1.5deg) !important}
+html body #corpo_fotos .hoverzoom{border-radius:24px !important;border:4px solid #fff !important;box-shadow:0 8px 20px rgba(6,85,128,.25) !important;transition:transform .35s var(--mola)}
+html body #corpo_fotos a:nth-child(odd):hover .hoverzoom{transform:rotate(-3deg) scale(1.05)}
+html body #corpo_fotos a:nth-child(even):hover .hoverzoom{transform:rotate(3deg) scale(1.05)}
+html body .qs-hero,html body .foto_evento{border-radius:28px !important;border:5px solid #fff}
+html body .qs-titulo{color:#065580}
+html body .alphabet a{border-radius:999px;transition:transform .25s var(--mola)}html body .alphabet a:hover{transform:scale(1.15) rotate(-4deg)}
+html body .pg-b{border-radius:999px !important;border-color:#0a6aa3 !important;color:#0a6aa3 !important}
+html body .pg-b.on{background:#99cc33 !important;border-color:#6f9a1b !important}
+
+/* ---------- Rodapé com bandeirinhas ---------- */
+html body #rodape{background:linear-gradient(180deg,#043d5f,#032e49) !important;border-top:0 !important;margin-top:64px !important;padding-top:44px !important;position:relative}
+html body #rodape::before{content:"";position:absolute;left:0;right:0;top:-1px;height:28px;background:var(--bandeira) repeat-x 0 0/auto 28px;animation:vento 6s ease-in-out infinite alternate;transform:scaleY(1)}
+html body .redes a{width:52px;height:52px;background:rgba(255,255,255,.95) !important;transition:transform .3s var(--mola),background .2s}
+html body .redes a img{width:30px;height:30px;object-fit:contain}
+html body .redes a:hover{transform:translateY(-6px) rotate(-8deg) scale(1.1);background:#ffcc00 !important}
+html body .rod-tit{color:#ffcc00}
+html body #restrito{background:#021f33}
+
+/* ---------- WhatsApp flutuante ---------- */
+.zap-fixo{position:fixed;right:16px;bottom:16px;z-index:9990;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff !important;display:grid;place-items:center;font-size:32px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:zap 2.4s ease-in-out infinite;transition:transform .3s var(--mola)}
+.zap-fixo:hover{transform:scale(1.12) rotate(-8deg)}
+.zap-fixo::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #25d366;animation:onda 2.4s ease-out infinite}
+@keyframes zap{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes onda{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+
+/* ---------- Aparecer ao rolar ---------- */
+.revela{opacity:0;transform:translateY(26px) scale(.96);transition:opacity .6s ease,transform .7s var(--mola)}
+.revela.vi{opacity:1;transform:none}
+
+/* ---------- Área do cliente ---------- */
+html body .cli-menu .cli-user .cli-sair{border-radius:999px}
+
+@media (prefers-reduced-motion:reduce){
+  #festa-fx{display:none}
+  *,*::before,*::after{animation:none !important;transition-duration:.01s !important}
+  .revela{opacity:1;transform:none}
+}
+@media (max-width:700px){
+  html body #corpo{border-width:3px;border-radius:26px !important;margin-top:44px !important}
+  html body #titulos{padding:10px 20px !important}
+  .zap-fixo{width:54px;height:54px;font-size:28px;right:12px;bottom:12px}
+  .sv-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){.sv-grid{grid-template-columns:repeat(2,1fr)}}
+html body #rodape .fb-xfbml-parse-ignore a{color:#b7f0ff !important}
+
+/* ---------- Ajustes (rodada 3) ---------- */
+html body .alphabet{float:none !important;width:100% !important;max-width:100% !important;margin:14px auto 22px !important;display:flex !important;flex-wrap:wrap;justify-content:center !important;align-items:center}
+html body .voltar-pagina{display:flex;justify-content:flex-end;margin:-4px 0 10px}
+html body .voltar-pagina .btn-voltar{margin:0}
+/* redes sociais: ícones de marca em círculos, sem quadrado branco */
+html body .redes a{width:50px !important;height:50px !important;border-radius:50% !important;background:#1fa0e4 !important;display:flex !important;align-items:center;justify-content:center;color:#fff !important;font-size:26px;text-decoration:none;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+html body .redes a.rs-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%) !important}
+html body .redes a.rs-fb{background:#1877f2 !important}
+html body .redes a.rs-yt{background:#ff0000 !important}
+html body .redes a.rs-tt{background:#111 !important}
+html body .redes a i{line-height:1}
+html body .redes a:hover{transform:translateY(-6px) rotate(-8deg) scale(1.1);filter:brightness(1.1)}
+
+/* ---------- Avaliações do Google (início) ---------- */
+.gav{--qtd:4;margin:34px 0 8px;padding:22px clamp(12px,2vw,24px);border-radius:30px;background:#fff;border:3px solid #d8eef8;box-shadow:0 10px 26px rgba(6,85,128,.12);position:relative}
+.gav-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:16px}
+.gav-tit{font-size:clamp(18px,2.4vw,24px);font-weight:900;color:#065580;display:flex;align-items:center;gap:8px}
+.gav-logo{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.5px}
+.gav-logo b:nth-child(1),.gav-logo b:nth-child(4){color:#4285f4}.gav-logo b:nth-child(2),.gav-logo b:nth-child(6){color:#ea4335}.gav-logo b:nth-child(3){color:#fbbc05}.gav-logo b:nth-child(5){color:#34a853}
+.gav-nota{font-size:18px;color:#0b2a40;display:flex;align-items:center;gap:6px}.gav-nota small{color:#5c7a8c;font-size:14px}
+.gav-est{color:#fbbc04;letter-spacing:2px;font-size:17px;white-space:nowrap}.gav-est s{text-decoration:none;color:#d6dde2}
+.gav-janela{overflow:hidden;border-radius:20px;padding:6px 2px 10px}
+.gav-trilho{display:flex;gap:16px;will-change:transform}
+.gav-card{flex:0 0 calc((100% - 16px*(var(--qtd) - 1))/var(--qtd));min-width:0;box-sizing:border-box;background:linear-gradient(180deg,#f6fcff,#eaf7fd);border:2px solid #cfe6f1;border-radius:22px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;transition:opacity .6s,box-shadow .3s}
+.gav-card.gav-sai{opacity:0}
+.gav-card header{display:flex;align-items:center;gap:10px}
+.gav-card header b{display:block;color:#065580;line-height:1.15}.gav-card header small{color:#5c7a8c}
+.gav-av{position:relative;flex:0 0 44px;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#1fa0e4;color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+.gav-av i{font-style:normal}.gav-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gav-card p{margin:0;color:#0b2a40;line-height:1.45;font-size:15px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.gav-rodape{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+.gav-bt{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;background:#fff;border:2px solid #1fa0e4;color:#065580 !important;font-weight:800;text-decoration:none !important;transition:transform .25s var(--mola)}
+.gav-bt2{background:linear-gradient(#ffd633,#f0b400);border-color:#f0b400;color:#0b2a40 !important}
+.gav-bt:hover{transform:translateY(-3px) scale(1.04)}
+.gav-parado .gav-trilho{justify-content:center}
+@media (max-width:640px){.gav{border-radius:24px}.gav-card p{-webkit-line-clamp:7}}
+
+/* ===== Busca + estrelas nos recados ===== */
+.rec-busca-barra{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 18px}
+.rec-media{display:flex;align-items:center;gap:8px;background:#fff8dc;border:2px solid #ffe08a;border-radius:999px;padding:6px 16px;color:#065580}
+.rec-media b{font-size:22px;line-height:1}.rec-media small{font-size:12px;opacity:.8}
+.rec-busca{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #b6d8ea;border-radius:999px;padding:4px 4px 4px 14px;flex:1 1 280px;max-width:460px;margin-left:auto;transition:border-color .2s,box-shadow .2s}
+.rec-busca:focus-within{border-color:#99cc33;box-shadow:0 0 0 4px rgba(153,204,51,.25)}
+.rec-busca i{color:#1574a8}
+.rec-busca input{flex:1;min-width:0;border:0 !important;outline:0;background:transparent !important;font:inherit;font-size:15px;padding:8px 4px;box-shadow:none !important;color:#065580}
+.rec-busca button{border:0;border-radius:999px;background:#99cc33;color:#065580;font-weight:800;padding:9px 18px;cursor:pointer;transition:transform .2s}
+.rec-busca button:hover{transform:scale(1.05)}
+.rec-limpar{font-size:13px;color:#1574a8;padding:0 10px;text-decoration:underline}
+.rec-vazio{text-align:center;color:#065580;background:#eef8fd;border-radius:18px;padding:22px;margin:10px 0}
+.estrelas-campo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 12px;background:#f4fbff;border:2px dashed #b6d8ea;border-radius:18px;padding:10px 16px}
+.est-rotulo{font-weight:700;color:#065580}
+.est-grupo{display:inline-flex;flex-direction:row-reverse}
+.est-grupo input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.est-grupo label{cursor:pointer;font-size:34px;line-height:1;padding:0 3px;color:#cfdde6;transition:transform .15s,color .15s}
+.est-grupo label:hover,.est-grupo label:hover~label,.est-grupo input:checked~label{color:#f5b301}
+.est-grupo label:hover{transform:scale(1.25) rotate(-8deg)}
+.est-grupo input:focus-visible+label{outline:3px solid #99cc33;border-radius:8px}
+.est-texto{font-size:14px;color:#065580;font-weight:700;min-width:90px}
+.recado-card{position:relative}
+.rec-estrelas{position:absolute;top:12px;right:16px;display:inline-flex;gap:1px;background:#fff8dc;border:1px solid #ffe08a;border-radius:999px;padding:3px 10px;font-size:15px;line-height:1}
+.rec-estrelas i{font-style:normal;color:#dbe3e8}.rec-estrelas i.on{color:#f5b301}
+.recado-card .rec-topo{padding-right:120px}
+@media (max-width:640px){.recado-card .rec-topo{padding-right:0;padding-top:26px}.rec-estrelas{top:10px;right:12px;font-size:13px}.rec-busca{max-width:none}}
+
+/* ===== Links do login (discretos) ===== */
+.login-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:20px;padding-top:0;position:relative}
+.login-links .ou{flex:0 0 100%;display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7aa9c2}
+.login-links .ou::before,.login-links .ou::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#b6d8ea,transparent)}
+html body .login-links a.ll{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none !important;transition:transform .2s,background .2s,box-shadow .2s,color .2s}
+html body .login-links a.ll i{font-size:14px;transition:transform .25s}
+html body .login-links a.ll:hover{transform:translateY(-2px)}html body .login-links a.ll:hover i{transform:rotate(-12deg) scale(1.15)}
+html body .login-links a.ll-sec{color:#1574a8;background:#eef8fd;border:1.5px solid #cfe6f2}
+html body .login-links a.ll-sec:hover{background:#dff1fa;box-shadow:0 6px 14px rgba(21,116,168,.15)}
+html body .login-links a.ll-pri{color:#065580;background:#e9f5cf;border:1.5px solid #c9e48a}
+html body .login-links a.ll-pri:hover{background:#99cc33;box-shadow:0 6px 14px rgba(153,204,51,.35)}
+
+/* ===== Rodapé: Facebook + Instagram lado a lado ===== */
+.rod-feeds{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.rod-feeds .facebook{flex:0 0 auto}
+.ig-box{width:340px;max-width:100%;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.ig-card{display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none !important;color:#262626 !important;background:#fff;border-bottom:1px solid #efefef}
+.ig-avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:26px;background:radial-gradient(circle at 30% 107%,#fdf497 0,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.ig-nome{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.ig-nome b{font-size:15px}.ig-nome small{font-size:12px;color:#737373}
+.ig-seguir{background:#0095f6;color:#fff;font-weight:700;font-size:13px;border-radius:8px;padding:6px 14px}
+.ig-box iframe{display:block;width:100%;height:230px;border:0;background:#fff}
+@media (min-width:1071px){html body #rodape2{grid-template-columns:minmax(340px,720px) 1fr !important}}
+/* WhatsApp flutuante não cobre o rodapé */
+@media (min-width:761px){html body #restrito{padding-right:96px !important}}
+@media (max-width:760px){html body #restrito{padding-bottom:84px !important}}
+.rod-feeds .facebook{width:340px;max-width:100%;overflow:hidden}
+.rec-busca{box-sizing:border-box;min-width:0}.rec-busca input{width:0}
+@media (max-width:640px){.rec-busca{flex:1 1 100%;margin-left:0}.rec-busca-barra{justify-content:center}}
+
+.ver-login{text-align:center;margin:14px 0 0;font-size:12px;color:#7aa9c2;letter-spacing:.04em}

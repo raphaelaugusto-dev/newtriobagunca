@@ -1,0 +1,8 @@
+Arquivos removidos por não serem usados:
+- sistema/: cópias antigas das páginas do site, EspacoCliente, captcha, backupBdDev, img, js/css antigos e todas as páginas visualizar_*/altera_* (substituídas pelas novas listas e formulários).
+- processos/backupBd (dumps do banco com dados pessoais, acessíveis pela web), db_export/db_import/sis_importar_bd, config_old.php, system.php, valida_login.php, bd_delet_* (substituídos por excluir.php).
+- Raiz: teste.php, server.php, login_old.php, verifica_dominio.php, AcessosAoSistema.php, trio_bagunca.php, nossos_clientes.php, nossos_parceiros.php, visualizar_parceiros.php, error_log, .ftpquota.
+- EspacoCliente: pasta pagseguro/ duplicada, getStatus.php, valida_login.php, pedido/reserva/retornopagamento/checkout (código morto).
+- css/js: jquery 1.4.2 e 3.4.1, jquery-ui, lightbox 2.6, slick, textzoom, validaCPF/CNPJ/Data/Email, busca_cep.js, css/style (sem extensão), cópia de style.css, jquery-ui.css, lightbox.css.
+- captcha/ (captcha de imagem antigo, substituído pela verificação automática).
+Mantidos de propósito: alguns_clientes, indicacoes e contacao_de_historias (páginas ligadas a cadastros do painel, fora do menu).

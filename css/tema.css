@@ -1,0 +1,380 @@
+/* Tema moderno (carregado depois de style.css/responsive.css) */
+:root{--azul:#065580;--azul2:#1fa0e4;--verde:#99CC33;--ouro:#ffcc00;--tinta:#0b2a40}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+*{font-family:inherit}
+.fa,.fa *{font-family:FontAwesome !important}
+img{max-width:100%}
+
+/* ===== Menu na frente de tudo (corrige submenu atrás do banner) ===== */
+#topo{position:relative;z-index:1000;height:auto;min-height:175px}
+#menu{position:relative;z-index:1001;height:auto;min-height:39px}
+.menu{height:auto}
+.menu ul ul{z-index:1002 !important}
+.menu ul li{z-index:1002}
+#corpo{position:relative;z-index:1}
+#cabecalho{width:min(1100px,94%);height:auto;min-height:135px;display:flex;align-items:center;justify-content:space-between}
+.logotrio{float:none;margin:10px 0;width:200px}
+ul.espaco_cliente{float:none;margin-right:0;width:auto;min-width:180px;border-radius:0 0 12px 12px;background:rgba(255,255,255,.08)}
+
+/* ===== Corpo fluido ===== */
+#corpo{width:min(1100px,96%);margin:12px auto 0;padding:14px;border-radius:18px;box-shadow:0 10px 30px rgba(3,40,66,.28)}
+.texto{width:100%;display:block;margin:0 0 12px;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.55);text-align:left;overflow:hidden}
+#corpo p{padding:6px 0;line-height:1.65}
+#titulos{width:100%;height:auto;float:none;clear:both;padding:12px 18px;margin:4px 0 18px;border-radius:12px;font-size:20px;letter-spacing:.4px;background:linear-gradient(135deg,#ffd633,#f0b400);box-shadow:0 3px 10px rgba(0,0,0,.15)}
+#titulos center{font-size:18px}
+
+/* ===== Banner: reserva a altura antes de carregar e nunca sobrepõe o menu ===== */
+#blocoDestaques{position:relative;isolation:isolate;z-index:0;width:100% !important;max-width:100% !important;aspect-ratio:851/315;overflow:hidden;border-radius:14px;margin:0 0 18px;background:#0a6aa3 linear-gradient(110deg,#0a6aa3 30%,#3fb6ee 50%,#0a6aa3 70%) 0 0/200% 100%;animation:shim 1.4s linear infinite}
+#blocoDestaques.pronto{animation:none;background:#0a6aa3}
+@keyframes shim{to{background-position:-200% 0}}
+#blocoDestaques ul{position:absolute !important;inset:0;width:100% !important;height:100% !important;margin:0;padding:0;list-style:none}
+#blocoDestaques ul li{position:absolute;inset:0;width:100% !important;height:100% !important;margin:0;padding:0}
+#blocoDestaques ul li:not(:first-child){display:none}
+#blocoDestaques ul li a{display:block;width:100%;height:100%}
+#blocoDestaques ul li img{display:block;width:100% !important;height:100% !important;max-width:100%;object-fit:cover;object-position:center}
+#blocoDestaques div.paginas{z-index:5;top:auto;bottom:10px;right:50%;transform:translateX(50%)}
+#blocoDestaques div.paginas a{width:11px;height:11px;margin:0 3px;border-radius:50%;background:rgba(255,255,255,.6)}
+#blocoDestaques div.paginas a.activeSlide{background:#ffcc00}
+
+/* ===== Grade de fotos: 4 colunas (máx. 4 linhas com 16 itens), sem buracos ===== */
+#corpo_galeria{width:100% !important;height:auto !important;padding:0 0 10px !important;margin:0}
+#corpo_fotos{width:100% !important;min-width:0 !important;padding:0 !important;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+#corpo_fotos>a{display:block;min-width:0}
+#corpo_fotos .hoverzoom{float:none !important;width:100% !important;height:auto !important;aspect-ratio:1/1;margin:0 !important;border:0 !important;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.22);background:#cfe7f3}
+#corpo_fotos .hoverzoom>img{width:100% !important;height:100% !important;margin:0 !important;object-fit:cover;object-position:center;clip:auto}
+#corpo_fotos .hoverzoom:hover>img{transform:scale(1.08)}
+#corpo_fotos>#paginacao,#corpo_fotos>.pager-wrap{grid-column:1/-1}
+#paginacao{float:none !important;clear:both;width:100%;grid-column:1/-1;padding:12px 0 4px;margin:0 !important}
+@media (max-width:760px){#corpo_fotos{grid-template-columns:repeat(2,1fr);gap:10px}}
+
+/* ===== Paginação ===== */
+.pager{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;color:#0b3a5c}
+.pager-info{font-size:14px;background:rgba(255,255,255,.7);padding:6px 14px;border-radius:30px}
+.pager-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pg-b{display:inline-flex;align-items:center;gap:4px;min-width:38px;height:38px;padding:0 12px;justify-content:center;border-radius:10px;background:#fff;color:#065580;font-weight:600;font-size:14px;text-decoration:none;border:1px solid #b6d8ea;transition:.15s}
+a.pg-b:hover{background:#1fa0e4;color:#fff;border-color:#1fa0e4}
+.pg-b.on{background:#065580;color:#fff;border-color:#065580}
+.pg-b.off{opacity:.4;cursor:not-allowed}
+@media (max-width:520px){.pg-b span{display:none}.pg-b{min-width:36px;padding:0 9px}}
+
+/* ===== Recados ===== */
+#recados{padding:4px}
+#table_recados{border-radius:16px;padding:12px;margin-bottom:12px;color:#0b2a40}
+.foto_cliente{width:84px;height:84px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+
+/* ===== Formulários ===== */
+.contato,.nomerecado,.msg,select.contato{height:44px;border:1.5px solid #9fc3d6;border-radius:10px;padding:8px 12px;font-size:16px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.contato:focus,.msg:focus,.nomerecado:focus{outline:0;border-color:#1fa0e4;box-shadow:0 0 0 3px rgba(31,160,228,.25)}
+.msg{height:150px;resize:vertical;width:100%}
+.contato{width:100%}.metadecontato{width:calc(50% - 4px)}.select{width:100%}
+.button{border-radius:10px;font-weight:700;letter-spacing:.4px;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.button:hover{background:#7fb21a;transform:translateY(-1px)}
+.button:disabled{opacity:.5;cursor:not-allowed}
+.table_cont{width:min(560px,100%) !important}
+.table_cont td,.form-cad td{display:block;width:100%}
+.form-cad{width:100%}
+.form-cad .linha2{display:flex;gap:8px;flex-wrap:wrap}
+.form-cad .linha2>*{flex:1 1 200px;min-width:0}
+.form-cad .linha2>.curto{flex:0 0 110px}
+.form-cad .campo{margin-bottom:6px}
+.form-cad .secao{border-bottom:2px solid #1fa0e4;margin:14px 0 10px;padding-bottom:4px;font-weight:700;color:#065580}
+.form-cad .contato,.form-cad .metadecontato{width:100%}
+@media (max-width:600px){.metadecontato{width:100%}.button_compra{width:100%}}
+
+/* ===== Contatos: telefone ===== */
+.texto_rodape{width:100%;text-align:center;color:#0b2a40;font-size:17px}
+#corpo .link-whatsapp{display:inline-flex;align-items:center;gap:6px;color:inherit !important;font-weight:700;text-decoration:none;vertical-align:middle}
+#corpo .link-whatsapp .fa{font-size:1.5em;color:#25d366;line-height:1}
+#corpo .link-whatsapp:hover{text-decoration:underline}
+.aviso-whatsapp{font-size:12px;opacity:.85}
+.captcha-box{margin:10px 0;min-height:70px;display:flex;align-items:center}
+.captcha-antigo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.captcha-antigo input{width:180px}
+
+/* ===== Rodapé ===== */
+#rodape{width:100%;height:auto !important;float:none !important;clear:both;overflow:hidden;padding:24px 0 8px;margin-top:20px}
+#rodape2{height:auto !important;margin-left:auto;margin-right:auto}
+#rodape2{width:min(1100px,94%);display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;padding:10px 0}
+#sociais{width:min(480px,100%);float:none}
+.rod-tit{font-size:18px;font-weight:700;margin:8px 0 4px}
+.redes{display:flex;gap:10px;margin:8px 0 12px}
+.redes a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;text-decoration:none;transition:.2s}
+.redes a:hover{background:#99cc33;color:#06324d;transform:translateY(-2px)}
+.link-claro{color:#B7F0FF !important;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.link-claro .fa{color:#25d366;font-size:1.3em}
+.orc-whats{font-size:16px}
+#restrito{float:none;height:auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px max(3%,calc((100% - 1100px)/2));color:#fff;font-size:13px}
+#restrito a{color:#d9f3ff}
+#restrito .dev a{font-weight:700;color:#ffe066;text-decoration:none;border-bottom:1px dashed #ffe066}
+#restrito .dev a:hover{color:#fff}
+.adm-link{text-decoration:none}
+
+/* ===== Quem somos ===== */
+.qs-hero{margin:0 0 18px;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.qs-hero img{display:block;width:100%;height:auto}
+.qs-texto{max-width:78ch;margin:0 auto}
+.qs-texto p{font-size:17px}
+.qs-texto p:first-child::first-letter{font-size:2.6em;font-weight:800;color:#065580;float:left;line-height:.9;padding:4px 8px 0 0}
+.qs-titulo{text-align:center;margin:28px 0 14px;color:#065580;font-size:22px;font-weight:800}
+.qs-galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin:0 0 10px}
+.qs-card{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.qs-card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 14px 28px rgba(0,0,0,.25)}
+.qs-card a{display:block;aspect-ratio:4/3;overflow:hidden;background:#dbeef8}
+.qs-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.qs-card:hover img{transform:scale(1.06)}
+.qs-card figcaption{padding:12px 14px 14px;font-size:14px;color:#294960;line-height:1.4;flex:1}
+.qs-card figcaption b{display:block;color:#065580;margin-bottom:3px}
+
+/* ===== Menu mobile / responsivo ===== */
+@media (max-width:1070px){#cabecalho{justify-content:center}ul.espaco_cliente{display:none}.espaco_cliente_phone{display:block}}
+@media (max-width:640px){#corpo{padding:10px;border-radius:12px}.texto{padding:12px}#titulos{font-size:17px}.logotrio{width:150px}}
+
+/* Tabelas largas não estouram a tela */
+.table-scroll{overflow-x:auto}
+
+/* ===== Filtro por letra (Personagens Vivos) ===== */
+.alphabet{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 18px}
+.alphabet a{min-width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border-radius:10px;background:#fff;color:#065580;font-weight:700;text-decoration:none;border:1px solid #b6d8ea;transition:.15s}
+.alphabet a:hover,.alphabet a.on{background:#065580;color:#fff;border-color:#065580}
+
+/* ===== Eventos ===== */
+.eventos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-bottom:10px}
+.event{display:block;text-decoration:none;color:inherit}
+.capa_evento{height:100%;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.capa_evento:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.capa_evento img{display:block;width:100%;height:auto}
+.capa_evento.sem-capa{padding:18px;display:flex;flex-direction:column;gap:6px;color:#0b3a5c;min-height:130px;background:linear-gradient(135deg,#fff,#d9f1fb)}
+.capa_evento.sem-capa b{font-size:17px}
+.eventos-grid .vazio{grid-column:1/-1;text-align:center;padding:20px}
+.foto_evento{width:min(320px,100%);float:right;margin:0 0 12px 20px;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+@media (max-width:640px){.foto_evento{float:none;margin:0 0 12px;width:100%}}
+
+/* ===== Recados ===== */
+#primeiro-recado{scroll-margin-top:16px}
+.form-recado .linha-rec{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.form-recado .campo-rec{flex:1 1 260px;min-width:0}
+.form-recado .nomerecado,.form-recado .contato{width:100%;float:none}
+.foto-rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.foto-rec .foto_recado_file{position:absolute;opacity:0;width:1px;height:1px}
+.foto-rec .uploadBtn{display:inline-flex;align-items:center;gap:6px;background:#065580;color:#fff;border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:600;white-space:nowrap}
+.foto-rec .uploadfile{flex:1 1 140px;min-width:0;height:44px;border:1.5px solid #9fc3d6;border-radius:10px;padding:0 10px;background:#fff;color:#0b2a40}
+.foto-rec .msg-obrigatorio{flex-basis:100%}
+.recado-card{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.7);border-radius:16px;padding:14px;margin-bottom:12px;color:#0b2a40}
+.recado-card .foto_cliente{flex:none}
+.rec-topo span{font-size:12px;margin-left:8px;opacity:.75}
+.recado-card p{padding:4px 0 0 !important;word-break:break-word}
+
+/* ===== Submenu: itens legíveis, sem sobreposição ===== */
+.menu ul ul li{height:auto;float:none;margin-right:0}
+.menu ul ul li a{display:block;width:auto;min-width:270px;height:auto;line-height:1.3;padding:11px 18px;white-space:nowrap;box-sizing:border-box}
+.menu ul ul{padding:0;border-radius:0 0 12px 12px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.menu ul li:hover > a{background:#99cc33;color:#06324d;text-shadow:none}
+@media (max-width:860px){.menu ul ul li a{white-space:normal;min-width:0}}
+.menu ul ul{width:max-content !important;min-width:100%}
+.menu ul li > a{display:block;height:auto;line-height:1.3;padding-top:10px;padding-bottom:10px}
+.qs-galeria{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.qs-card{flex:0 1 calc(33.333% - 12px);min-width:230px}
+@media (max-width:560px){.qs-card{flex-basis:100%}}
+
+/* =====================================================================
+   LAYOUT V2 (visual da versão anterior): cabeçalho, menu, botões, cores, rodapé.
+   Só o site público — o painel tem o próprio CSS.
+   ===================================================================== */
+html{background:#043d5f}
+body{background:radial-gradient(ellipse at 50% 30%,#05517c 0%,#05517c 45%,#044a73 100%) fixed;color:#fff}
+
+/* Cabeçalho */
+#topo{height:auto !important;min-height:0 !important;background:linear-gradient(#065681,#1788c4) !important;box-shadow:none !important;border-bottom:1px solid rgba(255,255,255,.12)}
+#cabecalho{width:min(1100px,94%) !important;height:109px !important;min-height:109px !important;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logotrio{width:150px !important;margin:0 !important;display:block}
+ul.espaco_cliente{width:auto !important;min-width:0 !important;margin:0 !important;padding:0 !important;float:none !important;border:0 !important;background:none !important}
+ul.espaco_cliente li{list-style:none}
+ul.espaco_cliente a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff !important;font-size:14px;text-decoration:none;transition:background .2s,border-color .2s,transform .15s}
+ul.espaco_cliente a:hover{background:#99cc33;border-color:#99cc33;color:#065580 !important;transform:translateY(-1px)}
+
+/* Menu (faixa própria; no celular continua o menu hambúrguer) */
+#menu{background:linear-gradient(#106898,#1574a8) !important;border:0 !important;height:auto !important;min-height:48px !important;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}
+@media (min-width:1071px){
+  .menu{width:min(1100px,96%) !important;max-width:none !important;height:48px !important;margin:0 auto !important;padding:0 !important}
+  .menu>ul{display:flex !important;justify-content:center;align-items:stretch;height:48px;width:100%}
+  .menu>ul>li{float:none !important;display:block}
+  .menu>ul>li>a{display:flex !important;align-items:center;height:48px !important;padding:0 23px !important;line-height:1 !important;font-size:15px;font-weight:700;color:#fff;border-radius:0;text-shadow:none;box-shadow:none;transition:background .2s,color .2s}
+  .menu>ul>li:hover>a,.menu>ul>li>a.ativo{background:#99cc33 !important;color:#065580 !important}
+  .menu ul ul{top:48px;left:0}
+}
+.menu a:hover{text-shadow:none !important;box-shadow:none !important}
+.menu ul ul li a{color:#fff}
+.menu ul ul li a:hover{background:#99cc33 !important;color:#065580 !important}
+
+/* Card principal e textos */
+#corpo{margin:28px auto 0 !important;padding:22px !important;border-radius:24px !important;color:#0b2a40;background:linear-gradient(180deg,#edf9fd 0%,#cdeef8 55%,#b9e7f4 100%) !important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 40px rgba(0,0,0,.35) !important}
+.texto{background:transparent !important;padding:4px 6px !important;border-radius:0 !important;margin:0 !important;overflow:visible !important}
+#corpo p,#corpo li{color:#0b2a40}
+#titulos{background:linear-gradient(180deg,#ffd633,#e8ab00) !important;color:#0b2a40 !important;border-radius:10px !important;box-shadow:0 2px 6px rgba(0,0,0,.2) !important;font-weight:800}
+#blocoDestaques{border-radius:16px !important;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+
+/* Botões (verde com "degrau" embaixo) */
+.button,input.button,button.button,.button_compra{background:linear-gradient(#a8d83f,#a0cf34) !important;color:#0b2a40 !important;border:0 !important;border-bottom:4px solid #6f9a1b !important;border-radius:8px !important;font-weight:800 !important;letter-spacing:1px;text-transform:uppercase;box-shadow:none !important;cursor:pointer;transition:filter .15s,transform .1s,border-bottom-width .1s}
+.button:hover{filter:brightness(1.08);transform:none !important;background:linear-gradient(#b4e44a,#a8d83f) !important}
+.button:active{transform:translateY(3px) !important;border-bottom-width:1px !important}
+
+/* Campos */
+.contato,.nomerecado,.msg,select.contato{border:1px solid #9fc3d6 !important;border-radius:8px !important;color:#0b2a40;box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
+.contato.campo-erro,.nomerecado.campo-erro,.msg.campo-erro{border:3px solid #d62d3a !important}
+
+/* Paginação: caixinhas vazadas, atual em verde */
+.pager-info{background:transparent !important;color:#0b3a5c;font-size:13px}
+.pg-b{border:1px solid #043d5f !important;background:transparent !important;color:#043d5f !important;border-radius:6px !important;box-shadow:none !important;height:34px;font-weight:600}
+a.pg-b:hover{background:#36aae7 !important;color:#fff !important;border-color:#36aae7 !important}
+.pg-b.on{background:#99cc33 !important;border-color:#99cc33 !important;color:#065580 !important;font-weight:800}
+.pg-b.off{opacity:.35}
+
+/* Recados */
+.recado-card,#table_recados{background:rgba(255,255,255,.65) !important;border-radius:14px !important;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+/* Rodapé */
+#rodape{background:#043d5f !important;border-top:4px solid #ffcc00;margin-top:34px !important;padding:30px 0 22px !important;overflow:visible !important}
+#rodape2{width:min(1100px,94%) !important;display:grid !important;grid-template-columns:340px 1fr;gap:20px 70px;align-items:start;margin:0 auto;padding:0 !important}
+#sociais{width:100% !important;color:#b7f0ff}
+#sociais p,#fones{color:#d9f3ff}
+.rod-tit{font-size:18px;font-weight:800;color:#fff !important;margin:0 0 8px !important}
+#fones .rod-tit{margin-top:16px !important}
+.redes{display:flex;gap:12px;margin:0 0 6px}
+.redes a{width:44px !important;height:44px !important;background:none !important;border-radius:0 !important;display:block;transition:transform .15s,filter .15s}
+.redes a img{width:44px;height:44px;border-radius:10px;display:block;object-fit:cover}
+.redes a:hover{transform:translateY(-3px) scale(1.06);filter:brightness(1.12)}
+.link-claro{color:#fff !important;font-weight:700}
+.link-claro:hover{color:#99cc33 !important}
+#restrito{background:#032c45 !important;padding:14px max(3%,calc((100% - 1100px)/2)) !important;font-size:12px;color:#fff}
+#restrito a{color:#00d7e1 !important}
+#restrito .dev a{color:#ffe066 !important}
+#restrito .dev a:hover{color:#fff !important}
+@media (max-width:900px){#rodape2{grid-template-columns:1fr}}
+
+/* Verificação automática (sem digitar) */
+.captcha-box{position:relative}
+.captcha-auto{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #9fc3d6;border-radius:10px;padding:12px 14px;max-width:320px;color:#0b2a40;font-size:15px;min-height:56px}
+.cap-ic{width:22px;height:22px;border-radius:50%;border:3px solid #cfe3ef;border-top-color:#1fa0e4;animation:uiSpin .8s linear infinite;flex:none}
+.captcha-auto.ok .cap-ic{animation:none;border:0;background:#2e9e4f;position:relative}
+.captcha-auto.ok .cap-ic::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.captcha-auto.ok .cap-txt{color:#2a8a47;font-weight:700}
+.cap-txt{flex:1}
+.cap-marca{font-size:11px;color:#5d7487;white-space:nowrap}
+
+/* Login (colaborador/cliente): campos e botão na mesma largura, como no layout aprovado */
+.form-cad[style*="max-width"]{max-width:300px !important;margin:0 auto}
+.form-cad[style*="max-width"] .button{width:100%;padding:14px 0;font-size:15px}
+.form-cad[style*="max-width"] .contato{width:100%}
+/* Verificação automática alinhada aos campos */
+.captcha-box{justify-content:flex-start}
+.captcha-auto{width:100%;max-width:none;margin:2px 0 6px}
+
+/* ===== Ajustes V3 ===== */
+/* hover suave + cantos arredondados */
+.menu>ul>li>a{transition:background-color .3s ease,color .3s ease !important}
+.menu>ul>li:hover>a,.menu>ul>li>a.ativo{border-radius:10px 10px 0 0 !important}
+/* submenu escuro e arredondado */
+.menu ul ul{background:#1574a8 !important;border:0 !important;border-radius:0 12px 12px 12px !important;padding:8px 0 !important;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.3) !important;min-width:260px}
+.menu ul ul li{background:none !important;border:0 !important;margin:0 !important}
+.menu ul ul li a{background:none !important;border:0 !important;box-shadow:none !important;color:#fff !important;font-weight:700;font-size:15px;padding:11px 20px !important;min-width:0 !important;border-radius:0 !important;transition:background-color .25s ease,color .25s ease,padding-left .25s ease !important}
+.menu ul ul li a:hover{background:#99cc33 !important;color:#065580 !important;padding-left:26px !important}
+/* formulário de contato: largura original */
+.form-cad.form-contato{max-width:720px !important;width:100%}
+.form-cad.form-contato .button{width:100%}
+/* texto ocupa toda a largura da div */
+.qs-texto{max-width:none !important}
+/* barra inferior de canto a canto */
+#restrito{padding:14px 16px !important}
+#restrito .dev a{color:#6f9ab5 !important;border-bottom:1px dashed #4d7b96 !important;font-weight:600}
+#restrito .dev a:hover{color:#bfe3f5 !important}
+
+/* ===== Hover do menu mais lento e suave ===== */
+.menu>ul>li>a{transition:background-color .6s cubic-bezier(.4,0,.2,1),color .6s cubic-bezier(.4,0,.2,1),border-radius .6s ease !important}
+.menu ul ul li a{transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),padding-left .5s cubic-bezier(.4,0,.2,1) !important}
+
+/* ===== Cadastro largo, botão voltar e avisos coloridos ===== */
+.form-cad.form-largo{max-width:720px !important;width:100%}
+.form-cad.form-largo .button{width:100%;padding:14px 0;font-size:15px}
+.btn-voltar{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 22px;border-radius:10px;border:1.5px solid #065580;color:#065580 !important;font-weight:700;text-decoration:none !important;background:transparent;transition:background-color .3s,color .3s}
+.btn-voltar:hover{background:#065580;color:#fff !important}
+.aviso-erro,.aviso-ok{margin:10px 0;padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px;line-height:1.4;text-align:center}
+.aviso-erro{background:#fdecee;color:#c0212e;border:1px solid #f1a9b0}
+.aviso-ok{background:#e8f7e4;color:#1f7a2e;border:1px solid #9fd8a0}
+.msgerro{color:#c0212e !important}
+p.aviso-erro{color:#c0212e !important}
+p.aviso-ok{color:#1f7a2e !important}
+
+/* ===== V5: voltar no topo, avisos, banner sem corte, comentário alinhado ===== */
+.voltar-topo{text-align:left;margin:0 0 6px}
+.voltar-topo .btn-voltar{margin-top:0;padding:8px 18px}
+.form-cad .voltar-topo{margin-bottom:10px}
+.aviso-erro,.aviso-ok{padding:14px 22px !important;margin:12px 0 !important;font-size:14.5px;display:block}
+.aviso-erro::before,.aviso-ok::before{font-family:FontAwesome;margin-right:8px;font-weight:400}
+.aviso-erro::before{content:"\f06a"}
+.aviso-ok::before{content:"\f058"}
+.aviso-erro{background:linear-gradient(#fff1f2,#fde4e7) !important;border:1px solid #f1a9b0 !important;box-shadow:0 2px 6px rgba(192,33,46,.12)}
+.aviso-ok{background:linear-gradient(#f1fbee,#e3f6dd) !important;border:1px solid #9fd8a0 !important;box-shadow:0 2px 6px rgba(31,122,46,.12)}
+.form-recado .linha-rec{align-items:flex-start !important}
+.foto-rec{align-items:flex-start !important}
+.foto-rec .uploadBtn{height:44px;box-sizing:border-box;padding:0 16px}
+.foto-rec .uploadfile{height:44px;box-sizing:border-box}
+.voltar-topo{margin:4px 0 12px}
+/* Voltar no canto superior direito */
+.form-cad{position:relative}
+.form-cad>.voltar-topo{position:absolute;top:0;right:0;margin:0;z-index:2}
+.form-cad>.voltar-topo .btn-voltar{padding:8px 16px}
+.cadastro-voltar{max-width:720px;margin:0 auto 6px;text-align:right}
+.cadastro-voltar .voltar-topo{margin:4px 0 6px}
+#corpo{position:relative}
+.form-cad{position:static !important}
+.form-cad>.voltar-topo{top:18px;right:20px}
+.cadastro-voltar .voltar-topo{text-align:right}
+
+/* Banner: proporção 851x315, acompanha a largura da tela em qualquer dispositivo */
+#blocoDestaques{aspect-ratio:851/315 !important;height:auto !important}
+#blocoDestaques ul li img{object-fit:cover !important}
+
+/* ===== V6: rodapé colado no fim da tela e alinhado; menu do cliente; reservas ===== */
+html,body{min-height:100%}
+body{display:flex;flex-direction:column;min-height:100vh}
+#corpo{margin-bottom:34px !important}
+#corpo ~ #rodape{margin-top:auto !important}
+#corpo ~ #restrito{margin-top:auto}
+#rodape ~ #restrito{margin-top:0}
+#restrito{display:grid !important;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 16px;box-sizing:border-box;width:100%}
+#restrito>:first-child{justify-self:start;text-align:left}
+#restrito .copy{justify-self:center;text-align:center}
+#restrito .dev{justify-self:end;text-align:right}
+@media (max-width:760px){#restrito{grid-template-columns:1fr;justify-items:center}#restrito>:first-child,#restrito .copy,#restrito .dev{justify-self:center;text-align:center}}
+
+.lembrar{display:flex;align-items:center;gap:8px;font-size:14px;color:#0b2a40;margin:10px 0 0;cursor:pointer}
+.lembrar input{width:17px;height:17px;accent-color:#1574a8}
+
+/* menu do Espaço do Cliente */
+.cli-menu .cli-user{display:flex;align-items:center;gap:14px;color:#fff;font-size:15px;padding:0 0 0 20px;margin-left:6px;border-left:1px solid rgba(255,255,255,.22)}
+.cli-menu .cli-ola{white-space:nowrap}
+html body .menu>ul>li.cli-user>a.cli-sair{display:inline-flex !important;align-items:center;gap:7px;height:34px !important;padding:0 15px !important;border-radius:999px !important;background:rgba(255,255,255,.14) !important;border:1px solid rgba(255,255,255,.4);color:#fff !important;font-size:14px;font-weight:700;transition:background .3s,color .3s,border-color .3s !important}
+html body .menu>ul>li.cli-user:hover>a.cli-sair,html body .menu>ul>li.cli-user>a.cli-sair:hover{background:#ffcc00 !important;color:#06324d !important;border-color:#ffcc00;border-radius:999px !important}
+@media (max-width:1070px){.cli-menu .cli-user{border-left:0;margin:0;padding:12px 16px;flex-wrap:wrap;justify-content:space-between}}
+
+/* Minhas reservas */
+.intro-cli{text-align:center}
+.reservas-sub{font-size:18px;margin:18px 0 6px;color:#065580}
+.reserva{background:#fff;border:1px solid #bfe0ee;border-left:6px solid #99cc33;border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 4px 14px rgba(6,85,128,.1)}
+.reserva.passada{border-left-color:#9db4c3;opacity:.85}
+.reserva-topo{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.reserva h3{margin:0;font-size:19px;color:#065580}
+.reserva-tag{font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.reserva-tag.ok{background:#e6f6d3;color:#3d6b0a}.reserva-tag.fim{background:#e8eef2;color:#5c7486}
+.reserva-info{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0;color:#0b2a40;font-size:15px}
+.reserva-info i{color:#1574a8;margin-right:5px;width:14px;text-align:center}
+.reserva-cri{font-size:14px;color:#0b2a40}
+.chip-cri{display:inline-block;background:#e3f2fa;border-radius:999px;padding:4px 12px;margin:4px 6px 0 0;font-weight:600}
+.chip-cri small{font-weight:400;color:#5b7a8d}
+.reserva-acoes{margin-top:12px}
+.btn-mini{display:inline-block;background:#1574a8;color:#fff !important;text-decoration:none;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;transition:background .3s}
+.btn-mini:hover{background:#99cc33;color:#065580 !important}
+.reservas-vazio{text-align:center;padding:30px 10px}
+.reservas-vazio i{font-size:44px;color:#9cc5d9;display:block;margin-bottom:6px}

@@ -1,0 +1,8 @@
+# Sem listagem e sem acesso web aos logs/configurações
+Options -Indexes
+<FilesMatch "\.(log|sql|example|md|txt)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^config\.local\.php$">
+  Require all denied
+</FilesMatch>

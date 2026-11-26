@@ -1,5 +1,11 @@
 .DS_Store
 
+# Não subir imagens
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+
 application/cache/*
 !application/cache/index.html
 
