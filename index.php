@@ -1,315 +1,136 @@
 <?php
-/**
- * CodeIgniter
- *
- * An open source application development framework for PHP
- *
- * This content is released under the MIT License (MIT)
- *
- * Copyright (c) 2014 - 2019, British Columbia Institute of Technology
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
- * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in
- * all copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
- * THE SOFTWARE.
- *
- * @package	CodeIgniter
- * @author	EllisLab Dev Team
- * @copyright	Copyright (c) 2008 - 2014, EllisLab, Inc. (https://ellislab.com/)
- * @copyright	Copyright (c) 2014 - 2019, British Columbia Institute of Technology (https://bcit.ca/)
- * @license	https://opensource.org/licenses/MIT	MIT License
- * @link	https://codeigniter.com
- * @since	Version 1.0.0
- * @filesource
- */
-
-/*
- *---------------------------------------------------------------
- * APPLICATION ENVIRONMENT
- *---------------------------------------------------------------
- *
- * You can load different configurations depending on your
- * current environment. Setting the environment also influences
- * things like logging and error reporting.
- *
- * This can be set to anything, but default usage is:
- *
- *     development
- *     testing
- *     production
- *
- * NOTE: If you change these, also change the error_reporting() code below
- */
-	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development');
-
-/*
- *---------------------------------------------------------------
- * ERROR REPORTING
- *---------------------------------------------------------------
- *
- * Different environments will require different levels of error reporting.
- * By default development will show errors but testing and live will hide them.
- */
-switch (ENVIRONMENT)
-{
-	case 'development':
-		error_reporting(-1);
-		ini_set('display_errors', 1);
-	break;
-
-	case 'testing':
-	case 'production':
-		ini_set('display_errors', 0);
-		if (version_compare(PHP_VERSION, '5.3', '>='))
-		{
-			error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~E_STRICT & ~E_USER_NOTICE & ~E_USER_DEPRECATED);
-		}
-		else
-		{
-			error_reporting(E_ALL & ~E_NOTICE & ~E_STRICT & ~E_USER_NOTICE);
-		}
-	break;
-
-	default:
-		header('HTTP/1.1 503 Service Unavailable.', TRUE, 503);
-		echo 'The application environment is not set correctly.';
-		exit(1); // EXIT_ERROR
+require_once __DIR__ . '/processos/config.php';
+require_once __DIR__ . '/processos/connection.php';
+require_once __DIR__ . '/processos/database.php';
+sec_session_start();
+/* ---- Envio de recado (cliente) ---- */
+$erroNome = $erroFoto = $erroRecado = $erroEst = '';
+$vNome = $vRecado = ''; $vEst = 0; recados_garantir_coluna();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
+    $vNome = trim(isset($_POST['nome']) ? $_POST['nome'] : '');
+    $vRecado = trim(isset($_POST['recado']) ? $_POST['recado'] : '');
+    $vEst = isset($_POST['estrelas']) ? (int) $_POST['estrelas'] : 0;
+    $erroEst = ($vEst < 1 || $vEst > 5) ? 'Escolha de 1 a 5 estrelas.' : '';
+    $key = 'recado_' . sec_ip();
+    if (throttle_blocked($key, 5, 3600)) { ui_go('Muitos recados enviados em pouco tempo. Tente novamente mais tarde.', 'index', 'aviso'); }
+    if ($vNome === '' || mb_strlen($vNome) > 50) { $erroNome = 'Informe seu nome (até 50 caracteres).'; }
+    if ($vRecado === '' || mb_strlen($vRecado) > 1000) { $erroRecado = 'Escreva seu recado (até 1000 caracteres).'; }
+    $foto = isset($_FILES['imagem']) ? $_FILES['imagem'] : array('error' => UPLOAD_ERR_NO_FILE);
+    $semFoto = ($foto['error'] === UPLOAD_ERR_NO_FILE);
+    if (!$erroNome && !$erroRecado && !$erroEst) {
+        $up = $semFoto ? array(true, '', '') : safe_image_upload($foto, __DIR__ . '/img/clientes', 'clientes');
+        if (!$up[0]) { $erroFoto = $up[2]; }
+        else {
+            $ok = DBCreate('recados', array('nome_recado' => $vNome, 'recado' => $vRecado, 'data_hora' => date('d/m/Y H:i:s'), 'aprovacao' => 'Não', 'fotos' => $up[1], 'estrelas' => $vEst));
+            throttle_hit($key);
+            if ($ok) { notificar_usuarios('Novo comentário no site', 'Chegou um novo comentário para aprovar', array('Nome' => $vNome, 'Comentário' => mb_strimwidth($vRecado, 0, 200, '…'), 'Quando' => date('d/m/Y H:i')), 'Revisar comentários'); }
+            if ($ok) { ui_go('Recado enviado com sucesso! Aguarde a aprovação do administrador do site!', 'index', 'ok'); }
+            ui_go('Erro ao enviar o recado, tente novamente mais tarde.', 'index', 'erro');
+        }
+    }
 }
+$banners = DBRead('banners', 'ORDER BY ordem_banner ASC, id_banner ASC');
+include 'head.php';
+?>
+<div id="corpo"><!--INICIO CORPO-->
+    <div id="blocoDestaques"><!--INICIO DESTAQUE-->
+        <ul>
+            <?php
+            if ($banners) {
+                foreach ($banners as $bn) {
+                    $u = trim((string) $bn['url_banner']);
+                    $href = preg_match('#^(https?://|/|[a-z0-9_\-]+(\.php)?(\?.*)?$)#i', $u) && $u !== '#' ? $u : '#';
+                    echo '<li><a href="' . sec_h($href) . '"><img src="img/banners/' . sec_h(rawurlencode($bn['img_banner'])) . '" alt="' . sec_h($bn['titulo_banner']) . '"></a></li>';
+                }
+            }
+            ?>
+        </ul>
+    </div><!--FIM DESTAQUE-->
 
-/*
- *---------------------------------------------------------------
- * SYSTEM DIRECTORY NAME
- *---------------------------------------------------------------
- *
- * This variable must contain the name of your "system" directory.
- * Set the path if it is not in the same directory as this file.
- */
-	$system_path = 'system';
+    <nav class="sv-grid" aria-label="Serviços">
+        <a class="sv-card" href="animacao_infantil"><i class="fa fa-smile-o"></i>Animação Infantil</a>
+        <a class="sv-card" href="personagens_vivos"><i class="fa fa-star"></i>Personagens Vivos</a>
+        <a class="sv-card" href="camarim_fashion"><i class="fa fa-diamond"></i>Camarim Fashion</a>
+        <a class="sv-card" href="oficina_de_slime"><i class="fa fa-flask"></i>Oficina de Slime</a>
+        <a class="sv-card" href="pintura_de_corporal"><i class="fa fa-paint-brush"></i>Pintura de Corporal</a>
+        <a class="sv-card" href="animacao_oline"><i class="fa fa-laptop"></i>Animação Online</a>
+        <a class="sv-card" href="video_chamada_magica"><i class="fa fa-video-camera"></i>Vídeo Chamada Mágica</a>
+        <a class="sv-card" href="galeria"><i class="fa fa-camera"></i>Galeria de Fotos</a>
+    </nav>
 
-/*
- *---------------------------------------------------------------
- * APPLICATION DIRECTORY NAME
- *---------------------------------------------------------------
- *
- * If you want this front controller to use a different "application"
- * directory than the default one you can set its name here. The directory
- * can also be renamed or relocated anywhere on your server. If you do,
- * use an absolute (full) server path.
- * For more info please see the user guide:
- *
- * https://codeigniter.com/user_guide/general/managing_apps.html
- *
- * NO TRAILING SLASH!
- */
-	$application_folder = 'application';
-
-/*
- *---------------------------------------------------------------
- * VIEW DIRECTORY NAME
- *---------------------------------------------------------------
- *
- * If you want to move the view directory out of the application
- * directory, set the path to it here. The directory can be renamed
- * and relocated anywhere on your server. If blank, it will default
- * to the standard location inside your application directory.
- * If you do move this, use an absolute (full) server path.
- *
- * NO TRAILING SLASH!
- */
-	$view_folder = '';
-
-
-/*
- * --------------------------------------------------------------------
- * DEFAULT CONTROLLER
- * --------------------------------------------------------------------
- *
- * Normally you will set your default controller in the routes.php file.
- * You can, however, force a custom routing by hard-coding a
- * specific controller class/function here. For most applications, you
- * WILL NOT set your routing here, but it's an option for those
- * special instances where you might want to override the standard
- * routing in a specific front controller that shares a common CI installation.
- *
- * IMPORTANT: If you set the routing here, NO OTHER controller will be
- * callable. In essence, this preference limits your application to ONE
- * specific controller. Leave the function name blank if you need
- * to call functions dynamically via the URI.
- *
- * Un-comment the $routing array below to use this feature
- */
-	// The directory name, relative to the "controllers" directory.  Leave blank
-	// if your controller is not in a sub-directory within the "controllers" one
-	// $routing['directory'] = '';
-
-	// The controller class file name.  Example:  mycontroller
-	// $routing['controller'] = '';
-
-	// The controller function you wish to be called.
-	// $routing['function']	= '';
-
-
-/*
- * -------------------------------------------------------------------
- *  CUSTOM CONFIG VALUES
- * -------------------------------------------------------------------
- *
- * The $assign_to_config array below will be passed dynamically to the
- * config class when initialized. This allows you to set custom config
- * items or override any default config values found in the config.php file.
- * This can be handy as it permits you to share one application between
- * multiple front controller files, with each file containing different
- * config values.
- *
- * Un-comment the $assign_to_config array below to use this feature
- */
-	// $assign_to_config['name_of_config_item'] = 'value of config item';
-
-
-
-// --------------------------------------------------------------------
-// END OF USER CONFIGURABLE SETTINGS.  DO NOT EDIT BELOW THIS LINE
-// --------------------------------------------------------------------
-
-/*
- * ---------------------------------------------------------------
- *  Resolve the system path for increased reliability
- * ---------------------------------------------------------------
- */
-
-	// Set the current directory correctly for CLI requests
-	if (defined('STDIN'))
-	{
-		chdir(dirname(__FILE__));
-	}
-
-	if (($_temp = realpath($system_path)) !== FALSE)
-	{
-		$system_path = $_temp.DIRECTORY_SEPARATOR;
-	}
-	else
-	{
-		// Ensure there's a trailing slash
-		$system_path = strtr(
-			rtrim($system_path, '/\\'),
-			'/\\',
-			DIRECTORY_SEPARATOR.DIRECTORY_SEPARATOR
-		).DIRECTORY_SEPARATOR;
-	}
-
-	// Is the system path correct?
-	if ( ! is_dir($system_path))
-	{
-		header('HTTP/1.1 503 Service Unavailable.', TRUE, 503);
-		echo 'Your system folder path does not appear to be set correctly. Please open the following file and correct this: '.pathinfo(__FILE__, PATHINFO_BASENAME);
-		exit(3); // EXIT_CONFIG
-	}
-
-/*
- * -------------------------------------------------------------------
- *  Now that we know the path, set the main path constants
- * -------------------------------------------------------------------
- */
-	// The name of THIS file
-	define('SELF', pathinfo(__FILE__, PATHINFO_BASENAME));
-
-	// Path to the system directory
-	define('BASEPATH', $system_path);
-
-	// Path to the front controller (this file) directory
-	define('FCPATH', dirname(__FILE__).DIRECTORY_SEPARATOR);
-
-	// Name of the "system" directory
-	define('SYSDIR', basename(BASEPATH));
-
-	// The path to the "application" directory
-	if (is_dir($application_folder))
-	{
-		if (($_temp = realpath($application_folder)) !== FALSE)
-		{
-			$application_folder = $_temp;
-		}
-		else
-		{
-			$application_folder = strtr(
-				rtrim($application_folder, '/\\'),
-				'/\\',
-				DIRECTORY_SEPARATOR.DIRECTORY_SEPARATOR
-			);
-		}
-	}
-	elseif (is_dir(BASEPATH.$application_folder.DIRECTORY_SEPARATOR))
-	{
-		$application_folder = BASEPATH.strtr(
-			trim($application_folder, '/\\'),
-			'/\\',
-			DIRECTORY_SEPARATOR.DIRECTORY_SEPARATOR
-		);
-	}
-	else
-	{
-		header('HTTP/1.1 503 Service Unavailable.', TRUE, 503);
-		echo 'Your application folder path does not appear to be set correctly. Please open the following file and correct this: '.SELF;
-		exit(3); // EXIT_CONFIG
-	}
-
-	define('APPPATH', $application_folder.DIRECTORY_SEPARATOR);
-
-	// The path to the "views" directory
-	if ( ! isset($view_folder[0]) && is_dir(APPPATH.'views'.DIRECTORY_SEPARATOR))
-	{
-		$view_folder = APPPATH.'views';
-	}
-	elseif (is_dir($view_folder))
-	{
-		if (($_temp = realpath($view_folder)) !== FALSE)
-		{
-			$view_folder = $_temp;
-		}
-		else
-		{
-			$view_folder = strtr(
-				rtrim($view_folder, '/\\'),
-				'/\\',
-				DIRECTORY_SEPARATOR.DIRECTORY_SEPARATOR
-			);
-		}
-	}
-	elseif (is_dir(APPPATH.$view_folder.DIRECTORY_SEPARATOR))
-	{
-		$view_folder = APPPATH.strtr(
-			trim($view_folder, '/\\'),
-			'/\\',
-			DIRECTORY_SEPARATOR.DIRECTORY_SEPARATOR
-		);
-	}
-	else
-	{
-		header('HTTP/1.1 503 Service Unavailable.', TRUE, 503);
-		echo 'Your view folder path does not appear to be set correctly. Please open the following file and correct this: '.SELF;
-		exit(3); // EXIT_CONFIG
-	}
-
-	define('VIEWPATH', $view_folder.DIRECTORY_SEPARATOR);
-
-/*
- * --------------------------------------------------------------------
- * LOAD THE BOOTSTRAP FILE
- * --------------------------------------------------------------------
- *
- * And away we go...
- */
-require_once BASEPATH.'core/CodeIgniter.php';
+<div id="recados">
+	<div id="titulos"><center>Já foi cliente Trio Bagunça? Conte-nos o que achou!</center></div>
+<form action="index" method="post" enctype="multipart/form-data" class="form-recado" data-loading="Enviando comentário…">
+	<?php echo csrf_field(); ?>
+	<div class="linha-rec">
+		<div class="campo-rec">
+			<input type="text" name="nome" class="contato<?php echo $erroNome ? ' campo-erro' : ''; ?>" required maxlength="50" placeholder="Nome" value="<?php echo sec_h($vNome); ?>">
+			<?php if ($erroNome) { echo '<span class="msg-obrigatorio"><i>!</i> ' . sec_h($erroNome) . '</span>'; } ?>
+		</div>
+		<div class="campo-rec foto-rec">
+			<label for="uploadBtn" class="uploadBtn"><i class="fa fa-camera"></i> Selecionar Foto</label>
+			<input type="file" name="imagem" accept="image/*" class="foto_recado_file" id="uploadBtn">
+			<input id="uploadFile" disabled="disabled" class="uploadfile" placeholder="Nenhuma foto escolhida">
+			<?php if ($erroFoto) { echo '<span class="msg-obrigatorio"><i>!</i> ' . sec_h($erroFoto) . '</span>'; } ?>
+		</div>
+	</div>
+	<div class="estrelas-campo">
+		<span class="est-rotulo">Sua avaliação:</span>
+		<div class="est-grupo" role="radiogroup" aria-label="Avaliação de 1 a 5 estrelas">
+<?php for ($i = 5; $i >= 1; $i--) { ?>
+			<input type="radio" name="estrelas" id="est<?php echo $i; ?>" value="<?php echo $i; ?>"<?php echo $vEst === $i ? ' checked' : ''; ?> required><label for="est<?php echo $i; ?>" title="<?php echo $i; ?> estrela<?php echo $i > 1 ? 's' : ''; ?>"><span>&#9733;</span></label>
+<?php } ?>
+		</div>
+		<span class="est-texto" aria-live="polite"></span>
+		<?php if ($erroEst) { echo '<span class="msg-obrigatorio"><i>!</i> ' . sec_h($erroEst) . '</span>'; } ?>
+	</div>
+	<textarea name="recado" class="contato<?php echo $erroRecado ? ' campo-erro' : ''; ?>" style="height:100px" required maxlength="1000" placeholder="Deixe seu Recado!"><?php echo sec_h($vRecado); ?></textarea>
+	<?php if ($erroRecado) { echo '<span class="msg-obrigatorio"><i>!</i> ' . sec_h($erroRecado) . '</span>'; } ?>
+	<input type="submit" name="button" class="button" value="Enviar Comentário" style="margin:10px 0 30px;width:100%">
+</form>
+<?php
+$numreg = 5;
+$pg = page_num();
+$busca = trim(isset($_GET['busca']) ? (string) $_GET['busca'] : ''); $busca = mb_substr($busca, 0, 50);
+$where = "WHERE aprovacao = 'Sim'"; $bind = array();
+if ($busca !== '') { $where .= " AND nome_recado LIKE ?"; $bind[] = '%' . addcslashes($busca, '%_\\') . '%'; }
+$countTotal = DBCount('recados', $where, $bind);
+$recados = DBRead('recados', $where . " ORDER BY id_recado DESC LIMIT " . (int) (($pg - 1) * $numreg) . ', ' . (int) $numreg, 'nome_recado, recado, data_hora, fotos, estrelas', $bind);
+$media = DBRead('recados', "WHERE aprovacao = 'Sim' AND estrelas > 0", 'COUNT(*) AS n, AVG(estrelas) AS m');
+$mediaN = $media ? (int) $media[0]['n'] : 0; $mediaV = $mediaN ? (float) $media[0]['m'] : 0;
+?>
+<div class="rec-busca-barra" id="busca-recados">
+	<?php if ($mediaN) { ?><div class="rec-media"><b><?php echo number_format($mediaV, 1, ',', ''); ?></b><?php echo estrelas_html(round($mediaV)); ?><small><?php echo $mediaN; ?> avaliaç<?php echo $mediaN > 1 ? 'ões' : 'ão'; ?></small></div><?php } ?>
+	<form action="index#busca-recados" method="get" class="rec-busca" role="search">
+		<i class="fa fa-search" aria-hidden="true"></i>
+		<input type="search" name="busca" value="<?php echo sec_h($busca); ?>" maxlength="50" placeholder="Buscar comentário pelo nome…" aria-label="Buscar comentário pelo nome">
+		<button type="submit">Buscar</button>
+		<?php if ($busca !== '') { ?><a href="index#busca-recados" class="rec-limpar">Limpar</a><?php } ?>
+	</form>
+</div>
+<?php
+echo '<div id="primeiro-recado"></div>';
+if (!$recados) { echo '<p class="rec-vazio">' . ($busca !== '' ? 'Nenhum comentário encontrado para “' . sec_h($busca) . '”.' : 'Ainda não há comentários. Seja o primeiro!') . '</p>'; }
+foreach ((array) $recados as $rd) {
+    $foto = empty($rd['fotos']) ? 'img/sombra.jpg' : 'img/clientes/' . rawurlencode($rd['fotos']);
+?>
+	<article class="recado-card" id="table_recados">
+		<?php echo estrelas_html(isset($rd['estrelas']) ? $rd['estrelas'] : 0); ?>
+		<img src="<?php echo sec_h($foto); ?>" class="foto_cliente" alt="" loading="lazy">
+		<div>
+			<div class="rec-topo"><b><?php echo sec_h($rd['nome_recado']); ?></b> <span><?php echo sec_h($rd['data_hora']); ?></span></div>
+			<p><?php echo nl2br(sec_h($rd['recado'])); ?></p>
+		</div>
+	</article>
+<?php } ?>
+<div id="paginacao">
+  <?php $pg_ancora = 'primeiro-recado'; $pg_extra = $busca !== '' ? 'busca=' . urlencode($busca) : ''; if ($countTotal > $numreg) { include 'paginacao.php'; } ?>
+</div>
+</div><!--FIM RECADOS-->
+<?php include __DIR__ . '/_google_avaliacoes.php'; ?>
+</div><!--FIM CORPO-->
+<script>
+document.getElementById("uploadBtn").onchange = function () { document.getElementById("uploadFile").value = this.files && this.files[0] ? this.files[0].name : ''; };
+</script>
+<?php include "footer.php"; ?>
